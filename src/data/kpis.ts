@@ -12,9 +12,9 @@ export interface HeadlineKpi {
  */
 export const headlineKpis: HeadlineKpi[] = [
   {
-    value: "$43M",
-    label: "Q1 2025 OCI contribution",
-    detail: "Layered cash flow hedging strategy, up from $8M in the prior-year period",
+    value: "FX P&L",
+    label: "Smoother, more predictable results",
+    detail: "Layered cash flow hedging designed to offset FX volatility and support cross-functional finance goals",
     source: "Adobe · FX & Risk Management",
     featured: true,
   },
@@ -26,23 +26,23 @@ export const headlineKpis: HeadlineKpi[] = [
     featured: true,
   },
   {
-    value: "$500K",
-    label: "OI&E forecast-to-actual variance",
-    detail: "Narrowed from a $5M band to $500K",
+    value: "Attribution",
+    label: "FX OI&E forecasting & attribution",
+    detail: "Improved forecast-to-actual variance and attribution, strengthening the balance sheet hedging strategy",
     source: "Adobe · FX & Risk Management",
     featured: true,
   },
   {
-    value: "~74 hrs",
-    label: "Automated time savings per month",
-    detail: "~2 hours/day of operations work plus ~72 hours each month-end close",
+    value: "~166 hrs",
+    label: "Automated time savings per quarter",
+    detail: "~2 hours/day of operations work (~65 business days) plus ~4 hours/day over 3 days each month-end close (×3)",
     source: "Adobe · FX & Risk Management",
     featured: true,
   },
   {
     value: "$3B",
-    label: "Commercial paper program launched",
-    detail: "Supported by a revolving credit facility with 2x capacity",
+    label: "Commercial paper program supported",
+    detail: "Supported the launch; backed by a revolving credit facility with 2x capacity",
     source: "Adobe · Capital Markets & Investments",
   },
   {
@@ -53,21 +53,47 @@ export const headlineKpis: HeadlineKpi[] = [
   },
 ];
 
-export const ociComparison = [
-  { period: "Q1 2024", contribution: 8, fill: "#c9bea9" },
-  { period: "Q1 2025", contribution: 43, fill: "#0e6b63" },
+/**
+ * Illustrative only — indexed shapes, not employer data or actual results.
+ * Shows the intended effect of a layered program: lower, smoother FX-driven
+ * variability versus an unhedged profile.
+ */
+export const fxVolatilityIllustration = [
+  { period: "Year 1", unhedged: 12, hedged: 4 },
+  { period: "Year 2", unhedged: 4, hedged: 2 },
+  { period: "Year 3", unhedged: 15, hedged: 5 },
+  { period: "Year 4", unhedged: 3, hedged: 1 },
+  { period: "Year 5", unhedged: 10, hedged: 3 },
 ];
 
-export const varianceReduction = [
-  { stage: "Before redesign", band: 5.0, fill: "#c9bea9" },
-  { stage: "After redesign", band: 0.5, fill: "#9d722e" },
+export const attributionFlow = [
+  {
+    step: "01",
+    title: "Forecast FX OI&E",
+    detail: "Project operating income and expense impacts from FX exposures.",
+  },
+  {
+    step: "02",
+    title: "Compare to actuals",
+    detail: "Measure forecast-to-actual variance through the reporting cycle.",
+  },
+  {
+    step: "03",
+    title: "Attribute the variance",
+    detail: "Explain drivers across exposures, rates, and timing.",
+  },
+  {
+    step: "04",
+    title: "Refine the strategy",
+    detail: "Feed attribution into balance sheet hedging decisions.",
+  },
 ];
 
 export const automationSavings = [
-  { area: "Daily operations", hoursPerMonth: 44, note: "~2 hrs/day × ~22 business days", fill: "#0e6b63" },
-  { area: "Month-end close", hoursPerMonth: 72, note: "~72 hrs each month-end close", fill: "#9d722e" },
+  { area: "Daily operations", hoursPerQuarter: 130, note: "~2 hrs/day × ~65 business days", fill: "#0e6b63" },
+  { area: "Month-end close", hoursPerQuarter: 36, note: "~4 hrs/day × 3 days × 3 closes", fill: "#9d722e" },
 ];
 
 export const chartNotes = [
-  "All figures are drawn from resume-reported outcomes and are presented as illustrative reconstructions — not actual employer data or reporting.",
+  "Automation figures are drawn from resume-reported outcomes. FX P&L and attribution visuals are illustrative reconstructions — not employer data or reporting.",
 ];

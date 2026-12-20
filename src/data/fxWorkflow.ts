@@ -33,10 +33,10 @@ export const fxWorkflowStages: WorkflowStage[] = [
     label: "Forecasting & analytics",
     shortLabel: "Forecast",
     description:
-      "Project cash flow and balance sheet exposures using SQL, Pandas, and regression models. Compare projected positions against policy targets and surface coverage gaps before hedges are sized.",
+      "Project cash flow and balance sheet exposures using SQL, Python, and regression models. Compare projected positions against policy targets and surface coverage gaps before hedges are sized.",
     inputs: ["Exposure profiles", "Bloomberg market data & FX rates", "Historical actuals"],
     outputs: ["Forecasted exposures", "Hedge coverage vs. target", "Variance and attribution analysis"],
-    systems: ["SQL", "Python (Pandas)", "Bloomberg", "Tableau"],
+    systems: ["SQL", "Python", "Bloomberg", "Tableau"],
     control: "Coverage monitored against policy target (held within 5% of target).",
   },
   {
@@ -105,9 +105,9 @@ export const fxWorkflowStages: WorkflowStage[] = [
     label: "Governance & close",
     shortLabel: "Govern",
     description:
-      "Wrap the lifecycle in recurring governance: month-end close, quarterly FX reporting, executive and Board materials, intercompany and dividend activity, and ongoing documentation of business, technical, and functional requirements.",
+      "Wrap the lifecycle in recurring governance: month-end close, quarterly FX reporting, reporting and close packages, intercompany and dividend activity, and ongoing documentation of business, technical, and functional requirements.",
     inputs: ["Reconciled positions", "P&L and OCI reporting", "Policy and control documentation"],
-    outputs: ["Month-end close packages", "Quarterly FX reporting", "Executive & Board materials"],
+    outputs: ["Month-end close packages", "Quarterly FX reporting", "Reporting & governance materials"],
     systems: ["Tableau", "SAP S/4HANA", "Python", "Excel"],
     control: "Recurring close calendar, review points, and documented business / technical specifications.",
   },

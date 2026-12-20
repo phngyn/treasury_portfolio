@@ -1,21 +1,21 @@
 ---
 title: "FX forecasting & automation engine"
-subtitle: "SQL, Pandas, and regression models that tighten coverage and compress forecast variance"
+subtitle: "SQL, Python, and regression models that improve forecast accuracy and attribution"
 company: "Adobe Inc."
 role: "Senior Manager, FX & Risk Management"
 period: "2022 – Present"
 order: 3
 featured: true
-summary: "Built forecasting models in SQL, Pandas, and regression to project cash flow and balance sheet exposures, then automated the surrounding workflows across SAP, Tableau, and Bloomberg — holding hedge coverage within 5% of target and narrowing OI&E variance from a $5M band to $500K."
+summary: "Built forecasting models in SQL, Python, and regression to project cash flow and balance sheet exposures, then automated the surrounding workflows across SAP, Tableau, and Bloomberg — improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy."
 capabilities: ["Automation & Analytics", "Quantitative Modeling", "Process Automation"]
-systems: ["SAP S/4HANA", "SQL", "Python (Pandas)", "Bloomberg", "Tableau", "SnapLogic"]
+systems: ["SAP S/4HANA", "SQL", "Python", "Bloomberg", "Tableau", "SnapLogic"]
 metrics:
-  - value: "$500K"
-    label: "OI&E forecast variance, from a $5M band"
+  - value: "Improved"
+    label: "FX OI&E forecast-to-actual variance"
   - value: "≤5%"
     label: "Hedge coverage vs. target"
-  - value: "~74 hrs"
-    label: "Automated savings per month"
+  - value: "~166 hrs"
+    label: "Automated savings per quarter"
 ---
 
 import Mermaid from "../../components/Mermaid.astro";
@@ -26,18 +26,19 @@ FX exposure forecasts drew on data and judgment spread across SAP, spreadsheets,
 
 Two symptoms followed:
 
-- **Forecast noise.** FX OI&E forecast-to-actual variance ran within a **$5M band** — too wide to give leadership confidence in the outlook.
-- **Operating drag.** Recurring reporting, position checks, and close activities consumed roughly **2 hours per day** plus **72 hours each month-end close**.
+- **Forecast noise.** FX OI&E forecast-to-actual variance was wider than desired — reducing confidence in the outlook and weakening the feedback loop into hedging decisions.
+- **Operating drag.** Recurring reporting, position checks, and close activities consumed roughly **2 hours per day** plus **~4 hours/day over 3 days each month-end close** — about **166 hours per quarter**.
 
 ## The approach
 
 The fix was not a single model. It was a connected set of data flows and models:
 
 1. **Source from systems of record.** Pull SAP data — GL balances, chart of accounts, monetary assets and liabilities — alongside billing, revenue, and expense forecasts and Bloomberg market data.
-2. **Model the exposures.** Use SQL and Pandas pipelines with regression-based forecasting to project cash flow and balance sheet exposures.
+2. **Model the exposures.** Use SQL and Python pipelines with regression-based forecasting to project cash flow and balance sheet exposures.
 3. **Tie models to policy.** Compare projected coverage against target so hedge recommendations stay within **5% of target**.
-4. **Automate the surrounding work.** Replace manual reporting and checks with Python workflows spanning SAP, Tableau, and Bloomberg — including position reports, pre-settlement validation, journal entries, and automated report distribution.
-5. **Systematize in SAP.** Convert critical Excel models into an SAP-native application to reduce spreadsheet risk and person-dependence.
+4. **Attribute the variance.** Compare forecasts to actuals and explain the drivers, feeding attribution back into the balance sheet hedging strategy.
+5. **Automate the surrounding work.** Replace manual reporting and checks with Python workflows spanning SAP, Tableau, and Bloomberg — including position reports, pre-settlement validation, journal entries, and automated report distribution.
+6. **Systematize in SAP.** Convert critical Excel models into an SAP-native application to reduce spreadsheet risk and person-dependence.
 
 <Mermaid chart={`
 flowchart TB
@@ -68,18 +69,21 @@ flowchart TB
 
 | Measure | Before | After |
 | --- | --- | --- |
-| OI&E forecast-to-actual variance | $5M band | **$500K** |
+| FX OI&E forecast-to-actual variance | Wider than desired | **Improved through forecasting & attribution** |
+| Attribution into hedging strategy | Limited feedback loop | **Variance attribution feeds balance sheet hedging** |
 | Hedge coverage vs. target | — | **Within 5%** |
 | Manual operations effort | ~2 hrs/day | Automated in Python workflows |
-| Month-end close effort | ~72 hrs of manual work | Automated reporting & checks |
+| Month-end close savings | ~4 hrs/day over 3 days | Automated reporting & checks |
+| Estimated time saved | ~2 hrs/day + ~12 hrs/month-end | **~166 hrs per quarter** |
 
 ## Design principles that mattered
 
 - **Reconcile at the source.** Automated extraction and validation against SAP reduced the chance that a downstream report or trade check was built on stale or mismatched data.
 - **Keep policy visible.** Hedge coverage and target bands are part of the analytics layer, not a separate manual check.
 - **Automate distribution, not just calculation.** Pulling trade and position data from SAP into automated report distribution closed the loop between analysis and the people who act on it.
+- **Close the feedback loop.** Variance attribution feeds directly into balance sheet hedging strategy, so each forecast cycle improves the next.
 
 <div class="callout">
 <p class="callout-label">Portfolio note</p>
-<p>Quantified results are from my resume. The pipeline diagram is an illustrative reconstruction of the tooling and workflow scope; no employer data, code, or system screenshots are included.</p>
+<p>Reported results are from my resume. The pipeline diagram is an illustrative reconstruction of the tooling and workflow scope; no employer data, code, or system screenshots are included.</p>
 </div>

@@ -8,9 +8,9 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/phuong-h-nguyen-cfa-08541542/",
   github: "https://github.com/phngyn",
   summary:
-    "CFA charterholder and treasury leader with 12+ years across corporate treasury, FX risk management, capital markets, and payments infrastructure. At Adobe, designed and implemented a layered cash flow hedging program, redesigned the balance sheet hedging framework for SAP S/4HANA, and led the launch of a $3B commercial paper program. Pairs deep financial markets expertise with hands-on Python, SQL, and quantitative modeling to automate treasury operations, sharpen exposure forecasts, and improve hedging outcomes.",
+    "CFA charterholder and treasury leader with 12+ years across corporate treasury, FX risk management, capital markets, and payments infrastructure. At Adobe, designed and implemented a layered cash flow hedging program, redesigned the balance sheet hedging framework for SAP S/4HANA, and supported the launch of a $3B commercial paper program. Pairs deep financial markets expertise with hands-on Python, SQL, and quantitative modeling to automate treasury operations, sharpen exposure forecasts, and improve hedging outcomes.",
   shortBio:
-    "I build and run the systems behind corporate treasury — from FX exposure analytics and hedge execution to settlement, accounting, and Board reporting. My work sits at the intersection of capital markets, financial controls, and practical automation in Python and SQL.",
+    "I build and run the systems behind corporate treasury — from FX exposure analytics and hedge execution to settlement, accounting, and reporting. My work sits at the intersection of capital markets, financial controls, and practical automation in Python and SQL.",
   principles: [
     {
       title: "Own the full lifecycle",
@@ -22,7 +22,7 @@ export const site = {
     },
     {
       title: "Make risk legible",
-      body: "Translate FX positions, hedge coverage, and forecast variance into clear, decision-ready reporting for executives, the Board, and operating teams.",
+      body: "Translate FX positions, hedge coverage, and forecast variance into clear, decision-ready reporting for operating teams and stakeholders.",
     },
   ],
 };
@@ -67,10 +67,10 @@ export const skillGroups = [
   },
   {
     label: "Data & Automation",
-    items: ["Python (Pandas)", "SQL", "Regression & Forecasting Models", "VBA", "PowerQuery", "Workflow Automation"],
+    items: ["Python", "SQL", "Regression & Forecasting Models", "VBA", "PowerQuery", "Workflow Automation"],
   },
   {
     label: "Leadership",
-    items: ["Team Management", "Board & Executive Reporting", "Cross-Functional Program Delivery"],
+    items: ["Team Management", "Reporting & Communication", "Cross-Functional Program Delivery"],
   },
 ];

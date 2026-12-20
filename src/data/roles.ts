@@ -79,11 +79,11 @@ export const roles: CompanyRole[] = [
         summary:
           "Owns the end-to-end FX lifecycle — exposure identification, forecasting, hedge strategy, trade execution, settlement, accounting, and reporting — while automating the workflows behind it and leading a team of analysts.",
         outcomes: [
-          "Designed and implemented a layered cash flow hedging strategy, contributing $43M to OCI in Q1 2025 versus $8M in the prior-year period.",
+          "Designed and implemented a layered cash flow hedging strategy supporting cross-functional finance goals, including smoother and more predictable year-over-year FX P&L offset against FX volatility.",
           "Redesigned the balance sheet hedging framework for the SAP S/4HANA migration, covering exposure identification, automated analytics, reporting, and hedge execution.",
           "Execute FX trades across spot, forwards, options, and NDFs on 360T in line with corporate hedging policy.",
-          "Built forecasting models in SQL, Pandas, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and narrowing OI&E forecast-to-actual variance from a $5M band to $500K.",
-          "Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~72 hours each month-end close.",
+          "Built forecasting models in SQL, Python, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy.",
+          "Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~4 hours/day over 3 days each month-end close (~166 hours per quarter).",
           "Lead a team of analysts covering FX settlement and confirmations, portfolio performance tracking, accounting entries, month-end reporting, intercompany transactions, and dividends.",
         ],
         scope: [
@@ -102,18 +102,18 @@ export const roles: CompanyRole[] = [
       {
         title: "Lead Analyst, Capital Markets & Investments",
         summary:
-          "Supported capital allocation and financing decisions through forecasting models, capital structure analysis, and Board-level reporting — including the launch of Adobe's commercial paper program.",
+          "Supported capital allocation and financing decisions through forecasting models and capital structure analysis — including the $3B commercial paper program launch.",
         outcomes: [
-          "Led the launch of a $3B commercial paper program supported by a revolving credit facility with 2x capacity.",
-          "Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, variance analysis, and executive presentations.",
+          "Supported the launch of a $3B commercial paper program backed by a revolving credit facility with 2x capacity.",
+          "Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, and variance analysis.",
           "Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share count forecasting, share repurchases, and scenario analysis.",
-          "Prepared executive and Board of Directors materials on cash forecasts, capital structure, and financing strategy.",
+          "Prepared reporting materials on cash forecasts, capital structure, and financing strategy.",
         ],
         scope: [
           "Cash flow forecasting, direct and indirect methods",
           "Share count modeling and forecasting",
           "Share repurchase modeling and forecasting",
-          "Capital structure analysis and presentations",
+          "Capital structure analysis",
           "Commercial paper and revolving credit facility",
           "Debt raise and capital markets",
         ],
@@ -132,8 +132,8 @@ export const capabilities: Capability[] = [
   {
     title: "End-to-end ownership",
     description:
-      "Runs the full FX lifecycle as one connected system — from exposure data in SAP through hedge execution, settlement, accounting, and executive reporting.",
-    evidence: ["FX lifecycle design", "Quarterly cash forecast ownership", "Board & executive reporting"],
+      "Runs the full FX lifecycle as one connected system — from exposure data in SAP through hedge execution, settlement, accounting, and reporting.",
+    evidence: ["FX lifecycle design", "Quarterly cash forecast ownership", "Quarterly reporting & close"],
   },
   {
     title: "Workflow & systems design",
@@ -144,7 +144,7 @@ export const capabilities: Capability[] = [
   {
     title: "Automation & quantitative modeling",
     description:
-      "Builds Python, SQL, and Pandas tools that forecast exposures, recommend policy-aligned hedges, and automate reporting and close activities.",
+      "Builds Python and SQL tools that forecast exposures, recommend policy-aligned hedges, and automate reporting and close activities.",
     evidence: ["Regression-based exposure forecasts", "SAP ↔ Tableau ↔ Bloomberg automation", "Excel models converted to SAP-native app"],
   },
   {
@@ -162,7 +162,7 @@ export const capabilities: Capability[] = [
   {
     title: "Leadership & communication",
     description:
-      "Leads analysts and communicates complex market and liquidity positions clearly to executives, the Board, and cross-functional stakeholders.",
-    evidence: ["Team of analysts across FX operations", "Board & executive materials", "Cross-functional program delivery"],
+      "Leads analysts and communicates complex market and liquidity positions clearly to cross-functional stakeholders.",
+    evidence: ["Team of analysts across FX operations", "Decision-ready reporting", "Cross-functional program delivery"],
   },
 ];

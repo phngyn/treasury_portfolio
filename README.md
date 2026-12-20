@@ -10,7 +10,7 @@ This repository is a detailed companion to my resume (`phn_resume.md`). While th
 
 ## Professional Summary
 
-CFA charterholder and treasury leader with 12+ years across corporate treasury, FX risk management, capital markets, and payments infrastructure. At Adobe, designed and implemented a layered cash flow hedging program, redesigned the balance sheet hedging framework for SAP S/4HANA, and led the launch of a $3B commercial paper program. Pairs deep financial markets expertise with hands-on Python, SQL, and quantitative modeling to automate treasury operations, sharpen exposure forecasts, and improve hedging outcomes.
+CFA charterholder and treasury leader with 12+ years across corporate treasury, FX risk management, capital markets, and payments infrastructure. At Adobe, designed and implemented a layered cash flow hedging program, redesigned the balance sheet hedging framework for SAP S/4HANA, and supported the launch of a $3B commercial paper program. Pairs deep financial markets expertise with hands-on Python, SQL, and quantitative modeling to automate treasury operations, sharpen exposure forecasts, and improve hedging outcomes.
 
 ---
 
@@ -22,11 +22,11 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 
 **Key accomplishments**
 
-* Designed and implemented a layered cash flow hedging strategy, contributing $43M to OCI in Q1 2025 versus $8M in the prior-year period
+* Designed and implemented a layered cash flow hedging strategy supporting cross-functional finance goals, including smoother and more predictable year-over-year FX P&L offset against FX volatility
 * Redesigned the balance sheet hedging framework for the SAP S/4HANA migration, covering exposure identification, automated analytics, reporting, and hedge execution
 * Execute FX trades across spot, forwards, options, and NDFs on 360T in line with corporate hedging policy
-* Built forecasting models in SQL, Pandas, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and narrowing OI&E forecast-to-actual variance from a $5M band to $500K
-* Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~72 hours each month-end close
+* Built forecasting models in SQL, Python, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy
+* Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~4 hours/day over 3 days each month-end close (~166 hours per quarter)
 * Lead a team of analysts covering FX settlement and confirmations, portfolio performance tracking, accounting entries, month-end reporting, intercompany transactions, and dividends
 
 **FX Risk Management — detailed scope**
@@ -55,17 +55,17 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 
 **Key accomplishments**
 
-* Led the launch of a $3B commercial paper program supported by a revolving credit facility with 2x capacity
-* Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, variance analysis, and executive presentations
+* Supported the launch of a $3B commercial paper program backed by a revolving credit facility with 2x capacity
+* Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, and variance analysis
 * Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share count forecasting, share repurchases, and scenario analysis
-* Prepared executive and Board of Directors materials on cash forecasts, capital structure, and financing strategy
+* Prepared reporting materials on cash forecasts, capital structure, and financing strategy
 
 **Capital Markets — detailed scope**
 
 * Cash flow forecasting, direct and indirect methods
 * Share count modeling / forecasting
 * Share repurchase modeling / forecasting
-* Capital structure / presentations
+* Capital structure analysis
 * Commercial paper
 * Revolver credit facility
 * Debt raise and capital markets
@@ -116,7 +116,7 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 * Excel
 * Excel VBA
 * Excel PowerQuery
-* Python (Pandas)
+* Python
 * SQL
 * Bloomberg
 * Tableau

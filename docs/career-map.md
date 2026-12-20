@@ -28,10 +28,10 @@ flowchart LR
         direction TB
         AD1["FX risk management<br/>layered cash flow & balance sheet hedging"]
         AD2["Trade execution<br/>spot · forwards · options · NDFs on 360T"]
-        AD3["Forecasting & analytics<br/>SQL · Pandas · regression"]
+        AD3["Forecasting & analytics<br/>SQL · Python · regression"]
         AD4["Automation & systems<br/>SAP ECC/S4 · Tableau · Bloomberg · Python"]
         AD5["Capital markets<br/>$3B CP program · revolver · buybacks"]
-        AD6["Leadership & reporting<br/>team of analysts · Board & executive materials"]
+        AD6["Leadership & reporting<br/>team of analysts · reporting & close"]
     end
 
     CF --> IB --> AD
@@ -43,8 +43,8 @@ flowchart LR
 | --- | --- | --- |
 | **Cantor Fitzgerald** — Analyst, Treasury Operations | Bank account management, cash operations, reconciliations, payments, reporting | 200+ bank accounts managed end-to-end |
 | **Interactive Brokers** — Lead Project Manager | Cross-functional payment & product programs | ACH/BACS/SEPA (ISO 20022), SWIFT gpi, early RTP adopter, ROI/IRR prioritization |
-| **Adobe** — Senior Manager, FX & Risk Management | End-to-end FX lifecycle, team leadership, transformation | $43M OCI contribution Q1 2025 vs $8M prior year; hedge coverage within 5% of target; OI&E forecast variance $5M band → $500K; ~2 hrs/day + ~72 hrs/month-end saved via Python automation |
-| **Adobe** — Lead Analyst, Capital Markets & Investments | Cash forecasting, capital structure, financing, Board reporting | Launched $3B commercial paper program (2x revolver backing); owned quarterly cash forecast; built capital allocation models |
+| **Adobe** — Senior Manager, FX & Risk Management | End-to-end FX lifecycle, team leadership, transformation | Layered cash flow hedging supporting smoother, more predictable year-over-year FX P&L; hedge coverage within 5% of target; improved FX OI&E forecast-to-actual variance and attribution; ~166 hrs/quarter saved (~2 hrs/day + ~4 hrs/day × 3 days/month-end) via Python automation |
+| **Adobe** — Lead Analyst, Capital Markets & Investments | Cash forecasting, capital structure, financing, reporting | Supported $3B commercial paper program launch (2x revolver backing); owned quarterly cash forecast; built capital allocation models |
 
 ---
 
@@ -120,12 +120,12 @@ flowchart LR
 | Capability | Proof points from experience | Website module | Interactive idea |
 | --- | --- | --- | --- |
 | **Diagram workflows** | FX lifecycle (exposure → analytics → hedge recommendation → execution → confirmation/settlement → accounting → reporting); quarterly cash forecast process; payment rails; S/4HANA hedge redesign | Case studies | Clickable workflow map (React Flow) with steps, systems, and handoffs |
-| **KPI dashboards** | $43M OCI contribution Q1 2025 vs $8M; hedge coverage within 5% of target; OI&E variance $5M → $500K; ~2 hrs/day and ~72 hrs/month-end saved; $3B CP program | Impact dashboard, Home | Before/after KPI cards; illustrative trend charts |
-| **Automation** | Python/SQL/Pandas/regression models; SAP ↔ Tableau ↔ Bloomberg automation; Excel models converted to SAP-native app; VBA/PowerQuery; SnapLogic | Automation showcase | Pipeline architecture diagram; "hours saved" calculator |
+| **KPI dashboards** | Layered hedging for smoother, more predictable FX P&L; hedge coverage within 5% of target; improved FX OI&E forecast-to-actual variance and attribution; ~166 hrs/quarter saved (~2 hrs/day + ~4 hrs/day × 3 days/month-end); $3B CP program | Impact dashboard, Home | Before/after KPI cards; illustrative trend charts |
+| **Automation** | Python/SQL/regression models; SAP ↔ Tableau ↔ Bloomberg automation; Excel models converted to SAP-native app; VBA/PowerQuery; SnapLogic | Automation showcase | Pipeline architecture diagram; "hours saved" calculator |
 | **Project management** | $3B CP launch; S/4HANA hedge redesign; ACH/BACS/SEPA; SWIFT gpi; RTP; Yodlee IAV; mobile check deposit; IntraFi; ROI/IRR prioritization | Career timeline, Case studies | Delivery timeline; prioritization matrix |
 | **Systems knowledge** | SAP ECC/S4HANA, SAP Scripting API, 360T, Kyriba, Finastra, Bloomberg, SnapLogic, Tableau | Systems landscape | Interactive architecture map showing data flows between systems |
 | **Business knowledge** | Cash flow & balance sheet hedging, derivatives, capital structure, CP/revolver, buybacks, ISO 20022, RTP, in-house banking, transfer pricing, hedge accounting | Case study explainers | Mini walkthroughs (e.g., how hedge coverage is managed) |
-| **End-to-end ownership** | Full FX lifecycle ownership; quarterly cash forecast; Board/executive reporting; leading a team of analysts | Flagship "FX lifecycle" case study | Guided lifecycle walkthrough with role and control annotations |
+| **End-to-end ownership** | Full FX lifecycle ownership; quarterly cash forecast; reporting and close cadence; leading a team of analysts | Flagship "FX lifecycle" case study | Guided lifecycle walkthrough with role and control annotations |
 
 ---
 
@@ -145,7 +145,7 @@ flowchart LR
 1. **Layered FX cash flow hedging program** — business context, workflow diagram, governance, KPI impact
 2. **Balance sheet hedging redesign for SAP S/4HANA** — migration, system integration, controls
 3. **FX exposure forecasting & automation engine** — data pipeline, models, before/after hours saved
-4. **$3B commercial paper program launch** — capital markets, project delivery, governance
+4. **$3B commercial paper program support** — capital markets, project delivery, governance
 5. **Global payment rails at Interactive Brokers** — ISO 20022, SWIFT gpi, RTP, cross-functional delivery
 
 ---
@@ -156,7 +156,7 @@ flowchart LR
 | --- | --- | --- |
 | **Framework** | **Astro + TypeScript** | Content-first portfolio: fast static pages, excellent SEO, MDX support; only interactive widgets ship JavaScript ("islands"). Ideal for case studies + embedded dashboards. |
 | **Content** | MDX via Astro Content Collections + typed data files (role, KPI, case study schemas) | Write case studies in Markdown; keep metrics in one structured source so dashboard, timeline, and case studies stay in sync. |
-| **UI** | Tailwind CSS + shadcn/ui (React islands) | Fast, consistent design system; accessible components; easy to keep a polished executive/finance aesthetic. |
+| **UI** | Tailwind CSS + shadcn/ui (React islands) | Fast, consistent design system; accessible components; easy to keep a polished finance aesthetic. |
 | **Diagrams** | Mermaid for static workflow diagrams (build-time SVG); **React Flow (xyflow)** for one or two interactive workflow/architecture explorers | Mermaid keeps diagrams version-controlled in Markdown; React Flow adds the interactive "show me the flow" feel. |
 | **Charts / KPIs** | **Apache ECharts** (or Recharts) in a React island; custom KPI cards | Rich financial charts, tooltips, responsive; ECharts handles larger/complex charts with low effort. |
 | **Quality** | ESLint, Prettier, Lighthouse, axe accessibility checks, Playwright smoke tests, GitHub Actions CI | Keeps the site fast, accessible, and regression-free. |
