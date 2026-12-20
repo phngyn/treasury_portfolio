@@ -1,0 +1,47 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  detail?: string;
+  source?: string;
+  tone?: "default" | "dark";
+}
+
+const { value, label, detail, source, tone = "default" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex h-full flex-col rounded-xl border p-5",
+    tone === "dark" ? "border-paper/12 bg-paper/[0.05]" : "border-line bg-card shadow-card",
+  ]}
+>
+  <p
+    class:list={[
+      "font-serif text-[2.15rem] leading-none tracking-tight sm:text-[2.4rem]",
+      tone === "dark" ? "text-brass-soft" : "text-ink",
+    ]}
+  >
+    {value}
+  </p>
+  <p class:list={["mt-3 text-sm font-semibold leading-snug", tone === "dark" ? "text-paper" : "text-ink"]}>{label}</p>
+  {
+    detail && (
+      <p class:list={["mt-1.5 text-[0.83rem] leading-relaxed", tone === "dark" ? "text-paper/65" : "text-muted"]}>
+        {detail}
+      </p>
+    )
+  }
+  {
+    source && (
+      <p
+        class:list={[
+          "mt-auto pt-4 font-mono text-[0.63rem] uppercase tracking-[0.12em]",
+          tone === "dark" ? "text-paper/40" : "text-muted/80",
+        ]}
+      >
+        {source}
+      </p>
+    )
+  }
+</div>

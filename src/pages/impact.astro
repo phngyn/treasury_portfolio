@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import KpiCard from "../components/KpiCard.astro";
+import KpiDashboard from "../components/KpiDashboard.tsx";
+import { headlineKpis, chartNotes } from "../data/kpis";
+import { href } from "../lib/url";
+
+const featured = headlineKpis.filter((kpi) => kpi.featured);
+const additional = headlineKpis.filter((kpi) => !kpi.featured);
+---
+
+<BaseLayout
+  title="Impact"
+  description="Quantified treasury, FX risk, automation, and capital markets outcomes — with illustrative KPI dashboards."
+>
+  <section class="border-b border-line bg-paper-deep/40">
+    <div class="container-page py-16 md:py-20">
+      <SectionHeading
+        as="h1"
+        eyebrow="Impact"
+        title="Quantified outcomes across the treasury lifecycle."
+        intro="A snapshot of results from my resume — hedging impact, forecast accuracy, automation savings, and financing programs — paired with illustrative dashboards that show how I think about presenting treasury performance."
+      />
+    </div>
+  </section>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        featured.map((kpi) => (
+          <KpiCard value={kpi.value} label={kpi.label} detail={kpi.detail} source={kpi.source} />
+        ))
+      }
+    </div>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      {
+        additional.map((kpi) => (
+          <KpiCard value={kpi.value} label={kpi.label} detail={kpi.detail} source={kpi.source} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-paper-deep/40">
+    <div class="container-page py-16 md:py-24">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="KPI dashboards"
+          title="Visualizing the before-and-after."
+          intro="Interactive charts built from the figures reported in my resume. Hover or focus the charts for detail; each chart includes an accessible data table."
+        />
+        <span class="chip shrink-0 self-start md:self-auto">Illustrative reconstruction</span>
+      </div>
+
+      <div class="mt-10">
+        <KpiDashboard client:visible />
+      </div>
+
+      {
+        chartNotes.map((note) => (
+          <p class="mt-6 max-w-3xl text-xs leading-relaxed text-muted">{note}</p>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading
+      eyebrow="Outcome ledger"
+      title="Results, sources, and the work behind them."
+      intro="Every metric ties back to a specific role and body of work. Follow the links to see the operating model behind each result."
+    />
+
+    <div class="mt-10 overflow-hidden rounded-2xl border border-line bg-card shadow-card">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[680px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-line bg-paper-deep/50">
+              <th scope="col" class="px-5 py-3.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-muted">Metric</th>
+              <th scope="col" class="px-5 py-3.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-muted">Result</th>
+              <th scope="col" class="px-5 py-3.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-muted">Context</th>
+              <th scope="col" class="px-5 py-3.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.12em] text-muted">Case study</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">Cash flow hedging contribution to OCI</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">$43M <span class="font-sans text-xs text-muted">Q1 2025 vs. $8M prior year</span></td>
+              <td class="px-5 py-4 text-ink-muted">Layered cash flow hedging strategy, Adobe</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/layered-fx-cash-flow-hedging")}>
+                  Layered cash flow hedging →
+                </a>
+              </td>
+            </tr>
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">Hedge coverage vs. target</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">Within 5%</td>
+              <td class="px-5 py-4 text-ink-muted">SQL, Pandas, and regression forecasting models, Adobe</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/fx-forecasting-automation")}>
+                  Forecasting & automation →
+                </a>
+              </td>
+            </tr>
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">FX OI&amp;E forecast-to-actual variance</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">$500K <span class="font-sans text-xs text-muted">from a $5M band</span></td>
+              <td class="px-5 py-4 text-ink-muted">Forecasting redesign and exposure models, Adobe</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/fx-forecasting-automation")}>
+                  Forecasting & automation →
+                </a>
+              </td>
+            </tr>
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">Automation time savings</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">~2 hrs/day <span class="font-sans text-xs text-muted">+ ~72 hrs/month-end</span></td>
+              <td class="px-5 py-4 text-ink-muted">Python workflows across SAP, Tableau, and Bloomberg, Adobe</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/fx-forecasting-automation")}>
+                  Forecasting & automation →
+                </a>
+              </td>
+            </tr>
+            <tr class="border-b border-line align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">Commercial paper program</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">$3B <span class="font-sans text-xs text-muted">2x revolver capacity</span></td>
+              <td class="px-5 py-4 text-ink-muted">Program launch and capital structure analysis, Adobe</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/commercial-paper-program")}>
+                  Commercial paper program →
+                </a>
+              </td>
+            </tr>
+            <tr class="align-top">
+              <th scope="row" class="px-5 py-4 font-medium text-ink">Float reduced / expanded rails</th>
+              <td class="px-5 py-4 font-serif text-xl text-ink">ACH · BACS · SEPA <span class="font-sans text-xs text-muted">ISO 20022</span></td>
+              <td class="px-5 py-4 text-ink-muted">Global client funding program, Interactive Brokers</td>
+              <td class="px-5 py-4">
+                <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={href("/case-studies/global-payment-rails")}>
+                  Global funding rails →
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-line bg-paper-deep/50 p-6 text-sm leading-relaxed text-ink-muted">
+      <span class="font-semibold text-ink">A note on the numbers.</span> All metrics are self-reported from my resume and are presented here to illustrate the scale and direction of outcomes. Dashboards and diagrams are illustrative reconstructions created for this portfolio — they do not contain employer data, actual reporting, or proprietary information.
+    </div>
+  </section>
+</BaseLayout>

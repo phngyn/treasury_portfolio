@@ -1,0 +1,85 @@
+---
+title: "FX forecasting & automation engine"
+subtitle: "SQL, Pandas, and regression models that tighten coverage and compress forecast variance"
+company: "Adobe Inc."
+role: "Senior Manager, FX & Risk Management"
+period: "2022 – Present"
+order: 3
+featured: true
+summary: "Built forecasting models in SQL, Pandas, and regression to project cash flow and balance sheet exposures, then automated the surrounding workflows across SAP, Tableau, and Bloomberg — holding hedge coverage within 5% of target and narrowing OI&E variance from a $5M band to $500K."
+capabilities: ["Automation & Analytics", "Quantitative Modeling", "Process Automation"]
+systems: ["SAP S/4HANA", "SQL", "Python (Pandas)", "Bloomberg", "Tableau", "SnapLogic"]
+metrics:
+  - value: "$500K"
+    label: "OI&E forecast variance, from a $5M band"
+  - value: "≤5%"
+    label: "Hedge coverage vs. target"
+  - value: "~74 hrs"
+    label: "Automated savings per month"
+---
+
+import Mermaid from "../../components/Mermaid.astro";
+
+## The problem: exposure forecasting lived in fragments
+
+FX exposure forecasts drew on data and judgment spread across SAP, spreadsheets, Tableau dashboards, and market inputs from Bloomberg. Each cycle required manual extraction, reconciliation, and report assembly before the team could even begin to analyze the position.
+
+Two symptoms followed:
+
+- **Forecast noise.** FX OI&E forecast-to-actual variance ran within a **$5M band** — too wide to give leadership confidence in the outlook.
+- **Operating drag.** Recurring reporting, position checks, and close activities consumed roughly **2 hours per day** plus **72 hours each month-end close**.
+
+## The approach
+
+The fix was not a single model. It was a connected set of data flows and models:
+
+1. **Source from systems of record.** Pull SAP data — GL balances, chart of accounts, monetary assets and liabilities — alongside billing, revenue, and expense forecasts and Bloomberg market data.
+2. **Model the exposures.** Use SQL and Pandas pipelines with regression-based forecasting to project cash flow and balance sheet exposures.
+3. **Tie models to policy.** Compare projected coverage against target so hedge recommendations stay within **5% of target**.
+4. **Automate the surrounding work.** Replace manual reporting and checks with Python workflows spanning SAP, Tableau, and Bloomberg — including position reports, pre-settlement validation, journal entries, and automated report distribution.
+5. **Systematize in SAP.** Convert critical Excel models into an SAP-native application to reduce spreadsheet risk and person-dependence.
+
+<Mermaid chart={`
+flowchart TB
+    I1["Inputs · SAP S/4HANA<br/>GL · balances · COA"]
+    I2["Inputs · Business forecasts<br/>billing · revenue · expense"]
+    I3["Inputs · Bloomberg<br/>FX rates & market data"]
+    P1["Python & SQL pipeline<br/>extract & reconcile → exposure models<br/>→ coverage vs. target"]
+    O1["Outputs · Tableau dashboards<br/>positions & performance"]
+    O2["Outputs · Automated reports<br/>email distribution"]
+    O3["Outputs · Pre-settlement checks<br/>& journal entries"]
+
+    I1 --> P1
+    I2 --> P1
+    I3 --> P1
+    P1 --> O1
+    P1 --> O2
+    P1 --> O3
+
+    classDef input fill:#fffdf8,stroke:#c9bea9,color:#0b1d2e
+    classDef proc fill:#dcefea,stroke:#8fbfb8,color:#0b1d2e
+    classDef output fill:#eef2f5,stroke:#c9bea9,color:#0b1d2e
+    class I1,I2,I3 input
+    class P1 proc
+    class O1,O2,O3 output
+`} caption="Illustrative pipeline combining resume-reported systems and workflow scope." />
+
+## Results
+
+| Measure | Before | After |
+| --- | --- | --- |
+| OI&E forecast-to-actual variance | $5M band | **$500K** |
+| Hedge coverage vs. target | — | **Within 5%** |
+| Manual operations effort | ~2 hrs/day | Automated in Python workflows |
+| Month-end close effort | ~72 hrs of manual work | Automated reporting & checks |
+
+## Design principles that mattered
+
+- **Reconcile at the source.** Automated extraction and validation against SAP reduced the chance that a downstream report or trade check was built on stale or mismatched data.
+- **Keep policy visible.** Hedge coverage and target bands are part of the analytics layer, not a separate manual check.
+- **Automate distribution, not just calculation.** Pulling trade and position data from SAP into automated report distribution closed the loop between analysis and the people who act on it.
+
+<div class="callout">
+<p class="callout-label">Portfolio note</p>
+<p>Quantified results are from my resume. The pipeline diagram is an illustrative reconstruction of the tooling and workflow scope; no employer data, code, or system screenshots are included.</p>
+</div>

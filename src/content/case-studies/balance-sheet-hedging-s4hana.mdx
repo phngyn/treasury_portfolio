@@ -1,0 +1,93 @@
+---
+title: "Rebuilding balance sheet hedging for SAP S/4HANA"
+subtitle: "Exposure identification, automated analytics, reporting, and hedge execution through an ERP migration"
+company: "Adobe Inc."
+role: "Senior Manager, FX & Risk Management"
+period: "2022 – Present"
+order: 2
+featured: true
+summary: "Redesigned the balance sheet hedging framework for the SAP S/4HANA migration — covering exposure identification, automated analytics, reporting, and hedge execution — while converting critical spreadsheet workflows into SAP-native applications."
+capabilities: ["Systems Transformation", "Balance Sheet Hedging", "Automation"]
+systems: ["SAP S/4HANA", "SAP ECC", "SAP Scripting API", "Python", "SQL", "Tableau", "360T", "Finastra"]
+metrics:
+  - value: "4"
+    label: "Redesigned workstreams"
+  - value: "S/4HANA"
+    label: "Migration platform"
+  - value: "End-to-end"
+    label: "Scope from exposure to execution"
+---
+
+import Mermaid from "../../components/Mermaid.astro";
+
+## Why a migration is a hedging design opportunity
+
+Balance sheet hedging depends on a precise view of monetary assets and liabilities by currency — GL balances, account mappings, and remeasurement exposures. When the ERP underneath that view changes, every assumption in the hedging framework is up for review: which accounts map to which exposures, how data is extracted, how positions are reported, and how hedge actions reach the trading platform.
+
+The SAP S/4HANA migration created a moment to rebuild the framework deliberately rather than porting old workarounds into a new system.
+
+## Four workstreams, one framework
+
+<Mermaid chart={`
+flowchart TB
+    A1["1 · Monetary assets & liabilities"]
+    A2["1 · GL balances, COA &<br/>remeasurement mapping"]
+    B1["2 · SAP data extraction"]
+    B2["2 · Python & SQL exposure models"]
+    C1["3 · Tableau position dashboards"]
+    C2["3 · Automated report distribution"]
+    D1["4 · 360T execution"]
+    D2["4 · Finastra confirmation & settlement"]
+
+    A1 --> B1
+    A2 --> B1
+    A2 --> B2
+    B2 --> C1
+    B2 --> C2
+    C2 --> D1
+    C2 --> D2
+
+    classDef s1 fill:#fffdf8,stroke:#c9bea9,color:#0b1d2e
+    classDef s2 fill:#eef2f5,stroke:#c9bea9,color:#0b1d2e
+    classDef s3 fill:#fffdf8,stroke:#d8b77c,color:#0b1d2e
+    classDef s4 fill:#dcefea,stroke:#8fbfb8,color:#0b1d2e
+    class A1,A2 s1
+    class B1,B2 s2
+    class C1,C2 s3
+    class D1,D2 s4
+`} caption="Illustrative reconstruction of the balance sheet hedging framework redesign." />
+
+### 1 · Exposure identification
+
+Re-established how balance sheet exposures are defined under the new S/4HANA data model — sourcing GL balances, monetary assets and liabilities, and chart-of-accounts mappings directly from SAP.
+
+### 2 · Automated analytics
+
+Moved exposure analytics out of manual spreadsheet steps and into automated flows that pull data from SAP, present FX positions, and support consistent remeasurement analysis.
+
+### 3 · Reporting
+
+Built reporting that draws from SAP automatically for position review, month-end close, and ongoing distribution to stakeholders — reducing manual assembly and reconciliation effort.
+
+### 4 · Hedge execution
+
+Connected the analytical view to execution on 360T, with confirmation matching and netting in Finastra and validation against SAP completing the post-trade path.
+
+## From Excel models to SAP-native applications
+
+Alongside the migration, critical workflows that had lived in Excel models were converted into an SAP-native application. This technical transformation — informed by business, technical, and functional specification documents — replaced fragile, person-dependent spreadsheets with supported, repeatable system workflows.
+
+## Outcomes
+
+- **Balance sheet hedging framework redesigned for the SAP S/4HANA migration**, spanning exposure identification, automated analytics, reporting, and hedge execution.
+- **Automated flows** pull SAP data for position reporting, validation against trade data, and report distribution.
+- Contributed to the broader automation results within FX & Risk Management: roughly **2 hours saved daily** and **72 hours per month-end close**.
+
+<div class="callout">
+<p class="callout-label">Portfolio note</p>
+<p>This case study describes scope and outcomes from my resume. The diagram is an illustrative operating model and does not include confidential system architecture, SAP configuration, or employer data.</p>
+</div>
+
+## What I took from it
+
+System migrations reward teams that treat data definitions as product decisions. Getting exposure identification right in the new ERP — and proving it through automated analytics and reporting — is what lets execution and accounting stay clean downstream.

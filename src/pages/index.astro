@@ -1,0 +1,233 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import CaseStudyCard from "../components/CaseStudyCard.astro";
+import { site, skillGroups } from "../data/site";
+import { headlineKpis } from "../data/kpis";
+import { capabilities } from "../data/roles";
+import { href } from "../lib/url";
+
+const allStudies = (await getCollection("caseStudies")).sort((a, b) => a.data.order - b.data.order);
+const featured = allStudies.filter((study) => study.data.featured).slice(0, 3);
+const heroKpis = headlineKpis.filter((kpi) => kpi.featured);
+const lifecycle = [
+  "Exposure ID",
+  "Forecast",
+  "Hedge rec.",
+  "Execution",
+  "Settlement",
+  "Accounting",
+  "Reporting",
+  "Close",
+];
+---
+
+<BaseLayout>
+  {/* Hero */}
+  <section class="relative overflow-hidden bg-ink text-paper">
+    <div class="dark-grid-texture pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-teal/25 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute -bottom-48 left-1/4 h-[26rem] w-[26rem] rounded-full bg-brass/15 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="container-page relative grid gap-14 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+      <div>
+        <p class="eyebrow eyebrow-light">{site.title}</p>
+        <h1 class="display mt-4 text-balance text-[2.6rem] leading-[1.04] text-paper sm:text-6xl lg:text-[4.1rem]">
+          Treasury leadership, <span class="text-brass-soft">engineered</span> end to end.
+        </h1>
+        <p class="mt-6 max-w-xl text-pretty text-[1.02rem] leading-relaxed text-paper/75">
+          {site.shortBio}
+        </p>
+        <p class="mt-4 max-w-xl text-[0.92rem] leading-relaxed text-paper/55">
+          CFA charterholder · 12+ years across corporate treasury, FX risk management, capital markets, and payments infrastructure.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-brass" href={href("/case-studies")}>Explore case studies <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost-light" href={href("/experience")}>View experience</a>
+          <a class="btn btn-ghost-light" href={href("/phn_resume.md")} download>Download resume <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      {/* Lifecycle mini-map */}
+      <div class="relative">
+        <div class="rounded-2xl border border-paper/15 bg-paper/[0.06] p-5 backdrop-blur-sm sm:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <p class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-brass-soft">
+              FX lifecycle · operating model
+            </p>
+            <span class="rounded-full border border-paper/15 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-paper/55">
+              Adobe
+            </span>
+          </div>
+
+          <ol class="mt-5 grid grid-cols-2 gap-2.5">
+            {
+              lifecycle.map((label, index) => (
+                <li class="flex items-center gap-3 rounded-xl border border-paper/10 bg-ink/40 px-3.5 py-3">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brass-soft/90 font-mono text-[0.66rem] font-semibold text-ink">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span class="text-[0.83rem] font-medium leading-tight text-paper/90">{label}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-paper/10 pt-4 font-mono text-[0.66rem] uppercase tracking-[0.1em] text-paper/50">
+            <span>SAP S/4HANA</span>
+            <span class="text-brass-soft">·</span>
+            <span>Python / SQL</span>
+            <span class="text-brass-soft">·</span>
+            <span>360T</span>
+            <span class="text-brass-soft">·</span>
+            <span>Finastra</span>
+            <span class="text-brass-soft">·</span>
+            <span>Tableau</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Headline KPI strip */}
+    <div class="relative border-t border-paper/10 bg-ink/60">
+      <div class="container-page grid gap-px py-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          heroKpis.map((kpi) => (
+            <div class="px-0 py-2 sm:px-5 sm:first:pl-0 lg:py-1">
+              <p class="font-serif text-4xl leading-none text-brass-soft">{kpi.value}</p>
+              <p class="mt-2 text-sm font-semibold text-paper">{kpi.label}</p>
+              <p class="mt-1 text-[0.78rem] leading-snug text-paper/55">{kpi.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Capabilities */}
+  <section class="container-page py-20 md:py-28">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading
+        eyebrow="What I bring"
+        title="A treasury operator who designs systems, not just spreadsheets."
+        intro="My work spans the full lifecycle — from sourcing exposure data and building quantitative forecasts to executing hedges, running close, and briefing the Board."
+      />
+      <a class="btn btn-ghost shrink-0 self-start md:self-auto" href={href("/about")}>More about my approach</a>
+    </div>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        capabilities.map((capability, index) => (
+          <article class="card flex flex-col p-6">
+            <span class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-brass">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-3 font-serif text-[1.45rem] font-medium leading-tight text-ink">{capability.title}</h3>
+            <p class="mt-2.5 text-[0.9rem] leading-relaxed text-muted">{capability.description}</p>
+            <ul class="mt-5 flex flex-wrap gap-1.5 border-t border-line pt-4">
+              {capability.evidence.map((item) => (
+                <li class="chip">{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Featured case studies */}
+  <section class="border-y border-line bg-paper-deep/50">
+    <div class="container-page py-20 md:py-28">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Case studies"
+          title="How the work actually gets done."
+          intro="Deep dives into the workflows, systems, and decisions behind the outcomes — with interactive diagrams and clearly sourced figures."
+        />
+        <a class="btn btn-ghost shrink-0 self-start md:self-auto" href={href("/case-studies")}>All case studies <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {
+          featured.map((study, index) => (
+            <CaseStudyCard
+              slug={study.id}
+              title={study.data.title}
+              subtitle={study.data.subtitle}
+              company={study.data.company}
+              period={study.data.period}
+              summary={study.data.summary}
+              capabilities={study.data.capabilities}
+              metrics={study.data.metrics}
+              index={index}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Systems strip */}
+  <section class="container-page py-20 md:py-28">
+    <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <SectionHeading
+          eyebrow="Systems & automation"
+          title="Fluent across the treasury technology stack."
+          intro="I work comfortably in the systems of record and the glue between them — designing data flows, automated controls, and reporting that people trust."
+        />
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={href("/systems")}>Explore the systems landscape <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={href("/impact")}>See the impact dashboard</a>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          skillGroups.map((group) => (
+            <div class="rounded-xl border border-line bg-card p-5">
+              <p class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-brass">{group.label}</p>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li class="chip !bg-paper !text-[0.72rem]">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* CTA */}
+  <section class="container-page">
+    <div class="relative overflow-hidden rounded-3xl bg-ink px-6 py-14 text-paper sm:px-12 md:py-16">
+      <div class="dark-grid-texture pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div class="relative grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-center">
+        <div>
+          <p class="eyebrow eyebrow-light">Let's connect</p>
+          <h2 class="display mt-3 max-w-2xl text-3xl text-paper sm:text-4xl">
+            Interested in treasury transformation, FX risk, or building the systems behind finance?
+          </h2>
+          <p class="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-paper/65">
+            I'm always happy to talk shop about hedging programs, treasury automation, capital markets, or payment infrastructure.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row lg:justify-end">
+          <a class="btn btn-brass" href={`mailto:${site.email}`}>Email me</a>
+          <a class="btn btn-ghost-light" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

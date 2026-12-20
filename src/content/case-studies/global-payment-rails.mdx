@@ -1,0 +1,85 @@
+---
+title: "Expanding global funding rails"
+subtitle: "ACH, BACS, SEPA, SWIFT gpi, and real-time payments — delivered cross-functionally"
+company: "Interactive Brokers Group"
+role: "Lead Project Manager"
+period: "2015 – 2021"
+order: 5
+featured: false
+summary: "Expanded global client funding through ACH, BACS, and SEPA integrations on ISO 20022 messaging, implemented SWIFT gpi for end-to-end payment tracking, and enabled real-time payments through The Clearing House RTP network and partner bank APIs as an early adopter."
+capabilities: ["Program Delivery", "Payments Infrastructure", "Cross-Functional Leadership"]
+systems: ["ISO 20022", "ACH", "BACS", "SEPA", "SWIFT gpi", "TCH RTP", "Partner Bank APIs"]
+metrics:
+  - value: "3+"
+    label: "New global funding rails"
+  - value: "ISO 20022"
+    label: "Messaging standard"
+  - value: "Early"
+    label: "RTP network adopter"
+---
+
+import Mermaid from "../../components/Mermaid.astro";
+
+## The problem: funding options shape the client experience
+
+For a global brokerage, how clients move money in and out of their accounts is part of the product. Limited funding options meant higher friction, higher transaction costs, and less transparency about where a payment was in transit.
+
+Over six years, I led cross-functional payment and product initiatives to change that — partnering with engineering, treasury, sales, and legal teams to evaluate, build, and launch new capabilities.
+
+## Initiatives delivered
+
+- **Local funding rails on ISO 20022.** Expanded global client funding through **ACH, BACS, and SEPA** integrations built on ISO 20022 messaging — broadening funding options and reducing transaction costs.
+- **End-to-end payment tracking.** Implemented **SWIFT gpi** to deliver payment tracking, transparency, and transaction visibility.
+- **Real-time payments.** Enabled real-time payments through **The Clearing House RTP network and partner bank APIs** as an early adopter.
+- **Adjacent funding capabilities.** Worked across initiatives including **Yodlee instant account verification**, **mobile check deposit**, **low-value payments**, and **IntraFi Promontory FDIC insurance**.
+
+## How the rails fit together
+
+<Mermaid chart={`
+flowchart TB
+    C1["Funding channels<br/>ACH · BACS · SEPA"]
+    C2["Funding channels<br/>Real-time payments"]
+    M1["ISO 20022 messaging"]
+    M2["SWIFT gpi tracking"]
+    M3["TCH RTP network<br/>& partner bank APIs"]
+    O1["Broader funding options<br/>lower transaction costs"]
+    O2["End-to-end payment visibility<br/>& transparency"]
+
+    C1 --> M1
+    C1 --> M2
+    C2 --> M3
+    M1 --> O1
+    M3 --> O1
+    M2 --> O2
+    M3 --> O2
+
+    classDef chan fill:#fffdf8,stroke:#c9bea9,color:#0b1d2e
+    classDef rail fill:#eef2f5,stroke:#c9bea9,color:#0b1d2e
+    classDef out fill:#dcefea,stroke:#8fbfb8,color:#0b1d2e
+    class C1,C2 chan
+    class M1,M2,M3 rail
+    class O1,O2 out
+`} caption="Illustrative map of payment rails, messaging standards, and outcomes described in my resume." />
+
+## How I ran the work
+
+As Lead Project Manager, the operating model was consistent across initiatives:
+
+1. **Prioritize on economics and strategy.** Evaluate proposals by ROI, IRR, and strategic impact so investment went where it created the most value.
+2. **Convene the right partners early.** Engineering, treasury, sales, and legal each owned a piece of the delivery — requirements, controls, client impact, and contractual/regulatory review.
+3. **Drive to launch and adoption.** Move from concept through integration, testing, and launch, then track the payment visibility and cost outcomes the initiative was meant to deliver.
+
+## Outcomes
+
+- **New funding options** across ACH, BACS, and SEPA on ISO 20022, with lower transaction costs.
+- **Payment transparency** through SWIFT gpi end-to-end tracking.
+- **Early real-time payment enablement** via The Clearing House RTP network and partner bank APIs.
+
+<div class="callout">
+<p class="callout-label">Portfolio note</p>
+<p>Initiative details are drawn from my resume and role scope. The diagram is an illustrative reconstruction and does not include employer architecture, volumes, or vendor terms.</p>
+</div>
+
+## What I took from it
+
+Payments projects are equal parts product, operations, and partnership. The technical rail is only half the job — the rest is aligning stakeholders on the business case, sequencing delivery, and making sure the new capability is visible and usable for clients.

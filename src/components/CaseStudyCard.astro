@@ -1,0 +1,57 @@
+---
+import { href } from "../lib/url";
+
+interface Props {
+  slug: string;
+  title: string;
+  subtitle: string;
+  company: string;
+  period: string;
+  summary: string;
+  capabilities: string[];
+  metrics: { value: string; label: string }[];
+  index?: number;
+}
+
+const { slug, title, subtitle, company, period, summary, capabilities, metrics, index } = Astro.props;
+---
+
+<article class="card group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lift">
+  <a href={href(`/case-studies/${slug}`)} class="flex h-full flex-col p-6 sm:p-7">
+    <div class="flex items-center justify-between gap-3">
+      <span class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-brass">
+        {typeof index === "number" ? `Case ${String(index + 1).padStart(2, "0")}` : "Case study"}
+      </span>
+      <span class="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-muted">{period}</span>
+    </div>
+
+    <p class="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">{company}</p>
+    <h3 class="mt-1.5 font-serif text-[1.6rem] font-medium leading-[1.15] tracking-tight text-ink transition-colors group-hover:text-teal">
+      {title}
+    </h3>
+    <p class="mt-1 text-sm font-medium text-ink-muted">{subtitle}</p>
+    <p class="mt-3 text-[0.9rem] leading-relaxed text-muted">{summary}</p>
+
+    {
+      metrics.length > 0 && (
+        <div class="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
+          {metrics.slice(0, 2).map((metric) => (
+            <div>
+              <p class="font-serif text-2xl leading-none text-ink">{metric.value}</p>
+              <p class="mt-1.5 text-[0.72rem] leading-snug text-muted">{metric.label}</p>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="mt-auto flex items-end justify-between gap-3 pt-6">
+      <div class="flex flex-wrap gap-1.5">
+        {capabilities.slice(0, 2).map((cap) => <span class="chip">{cap}</span>)}
+      </div>
+      <span class="shrink-0 text-sm font-semibold text-ink transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+        Read →
+      </span>
+    </div>
+  </a>
+</article>

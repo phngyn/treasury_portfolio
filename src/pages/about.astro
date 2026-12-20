@@ -1,0 +1,147 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { site, education, skillGroups } from "../data/site";
+import { href } from "../lib/url";
+---
+
+<BaseLayout
+  title="About"
+  description="About Phuong H. Nguyen, CFA — Senior Treasury & FX Risk Management Leader with 12+ years across corporate treasury, FX risk, capital markets, and payments infrastructure."
+>
+  <section class="border-b border-line bg-paper-deep/40">
+    <div class="container-page grid gap-10 py-16 md:py-20 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+      <div>
+        <SectionHeading
+          as="h1"
+          eyebrow="About"
+          title="Treasury leader, CFA charterholder, and hands-on builder."
+        />
+        <div class="mt-6 max-w-2xl space-y-4 text-[1.02rem] leading-relaxed text-ink-muted">
+          <p>{site.summary}</p>
+          <p>
+            My work sits at the intersection of capital markets, financial controls, and practical automation. I've designed and run a layered cash flow hedging program, rebuilt balance sheet hedging for an SAP S/4HANA migration, launched a $3B commercial paper program, and delivered global payment rails at Interactive Brokers.
+          </p>
+          <p>
+            Across every role, the same thread runs through: understanding how money, risk, and data move through an organization — then making those workflows more reliable, more transparent, and more automated.
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+          <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href={site.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-ghost" href={href("/phn_resume.md")} download>Resume ↓</a>
+        </div>
+      </div>
+
+      <aside class="card overflow-hidden">
+        <div class="bg-ink px-6 py-8 text-paper">
+          <div class="flex h-16 w-16 items-center justify-center rounded-xl border border-paper/20 font-serif text-2xl text-paper">
+            {site.initials}
+          </div>
+          <p class="mt-5 font-serif text-[1.7rem] leading-tight">{site.name}</p>
+          <p class="mt-1 text-sm text-paper/65">{site.title}</p>
+        </div>
+        <dl class="space-y-4 px-6 py-6 text-sm">
+          <div>
+            <dt class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">Location</dt>
+            <dd class="mt-1 font-medium text-ink">{site.location}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">Experience</dt>
+            <dd class="mt-1 font-medium text-ink">12+ years · Corporate Treasury, FX Risk, Capital Markets, Payments</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">Credential</dt>
+            <dd class="mt-1 font-medium text-ink">CFA® Charterholder (2019)</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-muted">Email</dt>
+            <dd class="mt-1">
+              <a class="font-medium text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container-page py-16 md:py-24">
+    <SectionHeading
+      eyebrow="How I work"
+      title="Three principles that shape how I run treasury."
+    />
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        site.principles.map((principle, index) => (
+          <article class="card flex flex-col p-6 sm:p-7">
+            <span class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-brass">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3 class="mt-3 font-serif text-[1.55rem] font-medium leading-tight text-ink">{principle.title}</h3>
+            <p class="mt-3 text-[0.92rem] leading-relaxed text-ink-muted">{principle.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-paper-deep/40">
+    <div class="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <SectionHeading
+        eyebrow="Skills & tools"
+        title="Core competencies."
+        intro="Depth in treasury and risk, paired with working fluency in the systems and data tools that support them."
+      />
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        {
+          skillGroups.map((group) => (
+            <article class="rounded-2xl border border-line bg-card p-5 shadow-card">
+              <p class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-brass">{group.label}</p>
+              <ul class="mt-3.5 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li class="chip !bg-paper !text-[0.74rem]">{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+      <SectionHeading
+        eyebrow="Education & certifications"
+        title="Credentials."
+      />
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          education.map((item) => (
+            <article class="card p-6">
+              <p class="font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-brass">{item.institution}</p>
+              <h3 class="mt-2 font-serif text-[1.5rem] font-medium leading-tight text-ink">{item.credential}</h3>
+              <p class="mt-2 text-[0.86rem] leading-relaxed text-muted">{item.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col items-start justify-between gap-5 rounded-3xl bg-ink p-8 text-paper sm:flex-row sm:items-center md:p-10">
+      <div>
+        <p class="eyebrow eyebrow-light">Get in touch</p>
+        <h2 class="display mt-2 max-w-xl text-3xl text-paper">Let's talk treasury, FX risk, or finance automation.</h2>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-brass" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn btn-ghost-light" href={href("/case-studies")}>Case studies</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

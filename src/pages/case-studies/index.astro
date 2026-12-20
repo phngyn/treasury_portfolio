@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import CaseStudyCard from "../../components/CaseStudyCard.astro";
+import { href } from "../../lib/url";
+
+const studies = (await getCollection("caseStudies")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Case Studies"
+  description="Treasury, FX risk, automation, capital markets, and payments case studies — workflows, systems, and quantified outcomes."
+>
+  <section class="border-b border-line bg-paper-deep/40">
+    <div class="container-page py-16 md:py-20">
+      <SectionHeading
+        as="h1"
+        eyebrow="Case studies"
+        title="Workflows, systems, and decisions behind the outcomes."
+        intro="Each case study walks through the context, the operating model, the systems involved, and the measured result. Diagrams are illustrative reconstructions; figures come from my resume."
+      />
+    </div>
+  </section>
+
+  <section class="container-page py-14 md:py-20">
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        studies.map((study, index) => (
+          <CaseStudyCard
+            slug={study.id}
+            title={study.data.title}
+            subtitle={study.data.subtitle}
+            company={study.data.company}
+            period={study.data.period}
+            summary={study.data.summary}
+            capabilities={study.data.capabilities}
+            metrics={study.data.metrics}
+            index={index}
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-14 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-7 shadow-card sm:flex-row sm:items-center">
+      <div>
+        <p class="eyebrow">Quantified outcomes</p>
+        <h2 class="mt-2 font-serif text-2xl font-medium text-ink">See the metrics and illustrative dashboards in one place.</h2>
+      </div>
+      <a class="btn btn-primary shrink-0" href={href("/impact")}>Open impact dashboard <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>

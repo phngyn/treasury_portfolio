@@ -1,0 +1,59 @@
+---
+interface Props {
+  chart: string;
+  caption?: string;
+}
+
+const { chart, caption } = Astro.props;
+---
+
+<figure class="not-prose my-8 overflow-hidden rounded-2xl border border-line bg-card p-4 shadow-card sm:p-6">
+  <div class="overflow-x-auto">
+    <pre class="mermaid">{chart}</pre>
+  </div>
+  {caption && <figcaption class="mt-4 text-center text-xs text-muted">{caption}</figcaption>}
+</figure>
+
+<script>
+  import mermaid from "mermaid";
+
+  let initialized = false;
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      fontFamily: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
+      flowchart: { curve: "basis", padding: 10, nodeSpacing: 24, rankSpacing: 30, useMaxWidth: true },
+      themeVariables: {
+        primaryColor: "#fffdf8",
+        primaryTextColor: "#0b1d2e",
+        primaryBorderColor: "#c9bea9",
+        lineColor: "#9d722e",
+        secondaryColor: "#dcefea",
+        tertiaryColor: "#f7f4ed",
+        clusterBkg: "#f7f4ed",
+        clusterBorder: "#c9bea9",
+        edgeLabelBackground: "#f7f4ed",
+        fontSize: "13px",
+      },
+    });
+  }
+
+  async function renderAll() {
+    init();
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("pre.mermaid:not([data-processed])"));
+    if (nodes.length === 0) return;
+    try {
+      await mermaid.run({ nodes });
+    } catch (error) {
+      console.error("Mermaid render failed", error);
+    }
+  }
+
+  renderAll();
+  document.addEventListener("astro:page-load", renderAll);
+</script>

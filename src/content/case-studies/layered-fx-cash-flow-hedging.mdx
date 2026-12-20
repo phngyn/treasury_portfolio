@@ -1,0 +1,78 @@
+---
+title: "Layered cash flow hedging"
+subtitle: "From SAP-sourced exposures to $43M in OCI — one connected FX workflow"
+company: "Adobe Inc."
+role: "Senior Manager, FX & Risk Management"
+period: "2022 – Present"
+order: 1
+featured: true
+summary: "Designed and implemented a layered cash flow hedging strategy, connecting exposure data, regression-based forecasts, policy-aligned hedge sizing, execution on 360T, and post-trade accounting and reporting."
+capabilities: ["FX Risk Management", "Workflow Design", "Quantitative Modeling"]
+systems: ["SAP S/4HANA", "SQL", "Python (Pandas)", "360T", "Finastra", "Tableau", "Bloomberg"]
+metrics:
+  - value: "$43M"
+    label: "Q1 2025 contribution to OCI"
+  - value: "$8M"
+    label: "Prior-year period contribution"
+  - value: "≤5%"
+    label: "Hedge coverage vs. target"
+---
+
+import WorkflowExplorer from "../../components/WorkflowExplorer.tsx";
+
+## The mandate
+
+A global software business earns revenue and incurs expenses in many currencies. Left unhedged, those exposures create volatility in OCI and operating income and expense (OI&E) — volatility that is hard to explain to leadership and harder to plan around.
+
+The mandate was to move from fragmented, judgment-heavy hedging to a **systematic program**: one that identifies exposures from source data, forecasts them, sizes hedges against policy, executes cleanly, and reports outcomes consistently.
+
+## Designing the layered program
+
+The program was built as a layered cash flow hedging strategy. Rather than treating every forecast dollar the same, the approach organizes exposures into layers and manages hedge coverage against a target — holding coverage within **5% of target** through the forecasting and recommendation workflow.
+
+Three design choices mattered most:
+
+- **Single source of exposure truth.** Exposures are derived from SAP data — chart of accounts, monetary assets and liabilities, and GL balances — alongside billing, revenue, and expense forecasts.
+- **Policy in the workflow.** Hedge recommendations are generated against corporate hedging policy, so sizing and timing are repeatable rather than ad hoc.
+- **One lifecycle, not handoffs.** Forecasting, execution, confirmation, settlement, accounting, and reporting were designed as a continuous process with clear control points.
+
+## The workflow, end to end
+
+Select any stage below to see the inputs, outputs, systems, and control point. The walkthrough is an illustrative reconstruction of the operating model described in my resume and role scope.
+
+<WorkflowExplorer client:visible />
+
+### How the stages connect
+
+| Stage | Core question | Primary systems |
+| --- | --- | --- |
+| Exposure identification | What FX risk do we actually have? | SAP S/4HANA, SQL |
+| Forecasting & analytics | Where is the exposure heading, and how does coverage compare to target? | SQL, Python (Pandas), Bloomberg |
+| Hedge recommendation | What policy-aligned action closes the gap? | Python, SQL |
+| Trade execution | What trades do we put on, and at what price? | 360T |
+| Confirmation & settlement | Do the trade details agree, and is the position safe to settle? | Finastra, SAP, Python |
+| Accounting & hedge accounting | How does the trade flow into the ledger and OCI? | SAP S/4HANA |
+| Performance & P&L reporting | What happened, and why? | SAP, Tableau, Bloomberg |
+| Governance & close | What do leadership, the Board, and auditors need to see? | Tableau, SAP, Python |
+
+## Automation underneath the workflow
+
+The lifecycle runs on automated Python workflows spanning SAP, Tableau, and Bloomberg. Automated flows pull positions and trade data from SAP for reporting, run pre-settlement checks on trade positions, prepare journal entries, and distribute reports.
+
+The result: roughly **2 hours of daily operations work** and **72 hours each month-end close** returned to the team — time redirected from manual reconciliation and report assembly toward analysis and decision support.
+
+## Outcomes
+
+- **$43M contribution to OCI in Q1 2025**, compared with **$8M** in the prior-year period, from the layered cash flow hedging strategy.
+- **Hedge coverage held within 5% of target** through forecasting models built in SQL, Pandas, and regression.
+- **OI&E forecast-to-actual variance narrowed from a $5M band to $500K.**
+- A repeatable reporting cadence: quarterly FX reporting, hedge accounting, OCI amortization and match recognition, and automated position reporting for the team and leadership.
+
+<div class="callout">
+<p class="callout-label">Portfolio note</p>
+<p>Outcome figures are drawn from my resume. The workflow explorer is an illustrative reconstruction of the operating model; it does not display employer data, system screens, or proprietary policy thresholds.</p>
+</div>
+
+## What I took from it
+
+End-to-end ownership changes the design. When you are accountable for the exposure forecast, the trade, the settlement check, the accounting entry, and the explanation to leadership, you stop optimizing individual steps and start designing the connections between them. That is where automation creates the most leverage — and where controls are easiest to make visible.
