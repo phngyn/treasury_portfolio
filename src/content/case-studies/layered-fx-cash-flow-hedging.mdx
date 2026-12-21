@@ -6,9 +6,9 @@ role: "Senior Manager, FX & Risk Management"
 period: "2022 – Present"
 order: 1
 featured: true
-summary: "Designed and implemented a layered cash flow hedging strategy, connecting exposure data, regression-based forecasts, policy-aligned hedge sizing, execution on 360T, and post-trade accounting and reporting."
+summary: "Designed and implemented a layered cash flow hedging strategy, connecting exposure data, forecasting models, policy-aligned hedge sizing, execution on 360T, and post-trade accounting and reporting."
 capabilities: ["FX Risk Management", "Workflow Design", "Quantitative Modeling"]
-systems: ["SAP S/4HANA", "SQL", "Python", "360T", "Finastra", "Tableau", "Bloomberg"]
+systems: ["SAP S/4HANA", "SQL", "Python", "360T", "Finastra", "Databases", "Bloomberg"]
 metrics:
   - value: "Layered"
     label: "Policy-aligned hedging program"
@@ -52,19 +52,19 @@ Select any stage below to see the inputs, outputs, systems, and control point. T
 | Trade execution | What trades do we put on, and at what price? | 360T |
 | Confirmation & settlement | Do the trade details agree, and is the position safe to settle? | Finastra, SAP, Python |
 | Accounting & hedge accounting | How does the trade flow into the ledger and OCI? | SAP S/4HANA |
-| Performance & P&L reporting | What happened, and why? | SAP, Tableau, Bloomberg |
-| Governance & close | What do close, reporting, and audit need to see? | Tableau, SAP, Python |
+| Performance & P&L reporting | What happened, and why? | SAP, Databases, Bloomberg |
+| Governance & close | What do close, reporting, and audit need to see? | Databases, SAP, Python |
 
 ## Automation underneath the workflow
 
-The lifecycle runs on automated Python workflows spanning SAP, Tableau, and Bloomberg. Automated flows pull positions and trade data from SAP for reporting, run pre-settlement checks on trade positions, prepare journal entries, and distribute reports.
+The lifecycle runs on automated Python workflows spanning SAP, databases, and Bloomberg. Automated flows pull positions and trade data from SAP for reporting, run pre-settlement checks on trade positions, prepare journal entries, and distribute reports.
 
-The result: roughly **2 hours of daily operations work** and **~4 hours/day over 3 days each month-end close** — about **166 hours per quarter** — returned to the team, time redirected from manual reconciliation and report assembly toward analysis and decision support.
+The result: roughly **2 hours/day of operational work** plus **~12 hours for each month-end close** — about **166 hours per quarter** — returned to the team, time redirected from manual reconciliation and report assembly toward analysis and decision support.
 
 ## Outcomes
 
 - Designed a **layered cash flow hedging strategy** that supports cross-functional finance goals — including smoother, more predictable year-over-year FX P&L that offsets FX volatility.
-- **Hedge coverage held within 5% of target** through forecasting models built in SQL, Python, and regression.
+- **Hedge coverage held within 5% of target** through forecasting models built in SQL and Python.
 - **Improved FX OI&E forecast-to-actual variance and attribution**, strengthening the balance sheet hedging strategy.
 - A repeatable reporting cadence: quarterly FX reporting, hedge accounting, OCI amortization and match recognition, and automated position reporting for the team.
 

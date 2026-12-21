@@ -33,10 +33,10 @@ export const fxWorkflowStages: WorkflowStage[] = [
     label: "Forecasting & analytics",
     shortLabel: "Forecast",
     description:
-      "Project cash flow and balance sheet exposures using SQL, Python, and regression models. Compare projected positions against policy targets and surface coverage gaps before hedges are sized.",
+      "Project cash flow and balance sheet exposures using SQL and Python models. Compare projected positions against policy targets and surface coverage gaps before hedges are sized.",
     inputs: ["Exposure profiles", "Bloomberg market data & FX rates", "Historical actuals"],
     outputs: ["Forecasted exposures", "Hedge coverage vs. target", "Variance and attribution analysis"],
-    systems: ["SQL", "Python", "Bloomberg", "Tableau"],
+    systems: ["SQL", "Python", "Bloomberg", "Databases"],
     control: "Coverage monitored against policy target (held within 5% of target).",
   },
   {
@@ -96,7 +96,7 @@ export const fxWorkflowStages: WorkflowStage[] = [
       "Track portfolio performance, calculate derivatives mark-to-market, forecast and attribute FX OI&E, and report balance sheet remeasurement — feeding month-end close and quarterly FX reporting.",
     inputs: ["Accounting entries", "Market data", "Trade and position data"],
     outputs: ["Portfolio performance", "Mark-to-market & OCI reporting", "FX OI&E forecast & attribution"],
-    systems: ["SAP S/4HANA", "Tableau", "Bloomberg", "Python"],
+    systems: ["SAP S/4HANA", "Databases", "Bloomberg", "Python"],
     control: "Automated reporting from SAP pulls revenue, expense, billing, trade, and hedge data.",
   },
   {
@@ -108,7 +108,7 @@ export const fxWorkflowStages: WorkflowStage[] = [
       "Wrap the lifecycle in recurring governance: month-end close, quarterly FX reporting, reporting and close packages, intercompany and dividend activity, and ongoing documentation of business, technical, and functional requirements.",
     inputs: ["Reconciled positions", "P&L and OCI reporting", "Policy and control documentation"],
     outputs: ["Month-end close packages", "Quarterly FX reporting", "Reporting & governance materials"],
-    systems: ["Tableau", "SAP S/4HANA", "Python", "Excel"],
+    systems: ["Databases", "SAP S/4HANA", "Python", "Excel"],
     control: "Recurring close calendar, review points, and documented business / technical specifications.",
   },
 ];

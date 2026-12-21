@@ -35,14 +35,14 @@ export const headlineKpis: HeadlineKpi[] = [
   {
     value: "~166 hrs",
     label: "Automated time savings per quarter",
-    detail: "~2 hours/day of operations work (~65 business days) plus ~4 hours/day over 3 days each month-end close (×3)",
+    detail: "~2 hours/day of operational work plus ~12 hours for each month-end close",
     source: "Adobe · FX & Risk Management",
     featured: true,
   },
   {
     value: "$3B",
     label: "Commercial paper program supported",
-    detail: "Supported the launch; backed by a revolving credit facility with 2x capacity",
+    detail: "Supported the launch; debt issue and refinance",
     source: "Adobe · Capital Markets & Investments",
   },
   {
@@ -91,7 +91,7 @@ export const attributionFlow = [
 
 export const automationSavings = [
   { area: "Daily operations", hoursPerQuarter: 130, note: "~2 hrs/day × ~65 business days", fill: "#0b6b4f" },
-  { area: "Month-end close", hoursPerQuarter: 36, note: "~4 hrs/day × 3 days × 3 closes", fill: "#8ab3a3" },
+  { area: "Month-end close", hoursPerQuarter: 36, note: "~12 hrs × 3 closes", fill: "#8ab3a3" },
 ];
 
 export const chartNotes = [

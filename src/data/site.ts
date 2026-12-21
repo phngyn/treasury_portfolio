@@ -55,19 +55,19 @@ export const skillGroups = [
     items: [
       "FX Hedging Program Design (Cash Flow & Balance Sheet)",
       "Derivatives (Spot, Forwards, Options, NDFs)",
-      "Cash & Liquidity Forecasting",
+      "Cash flow forecasting, direct and indirect",
       "Capital Structure",
-      "Commercial Paper & Credit Facilities",
-      "Share Repurchase Modeling",
+      "Debt issue & Commercial paper",
+      "Share repurchase and share count modeling",
     ],
   },
   {
     label: "Systems",
-    items: ["SAP ECC / S/4HANA", "360T", "Bloomberg", "Kyriba", "Tableau", "Finastra"],
+    items: ["SAP ECC / S/4HANA", "360T", "Bloomberg", "Kyriba", "Databases", "Finastra"],
   },
   {
     label: "Data & Automation",
-    items: ["Python", "SQL", "Regression & Forecasting Models", "VBA", "PowerQuery", "Workflow Automation"],
+    items: ["Python", "SQL", "Forecasting Models", "VBA", "PowerQuery", "Workflow Automation", "AI / LLMs (ChatGPT, Claude)"],
   },
   {
     label: "Leadership",

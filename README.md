@@ -25,8 +25,8 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 * Designed and implemented a layered cash flow hedging strategy supporting cross-functional finance goals, including smoother and more predictable year-over-year FX P&L offset against FX volatility
 * Redesigned the balance sheet hedging framework for the SAP S/4HANA migration, covering exposure identification, automated analytics, reporting, and hedge execution
 * Execute FX trades across spot, forwards, options, and NDFs on 360T in line with corporate hedging policy
-* Built forecasting models in SQL, Python, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy
-* Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~4 hours/day over 3 days each month-end close (~166 hours per quarter)
+* Built forecasting models in SQL and Python to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy
+* Automated end-to-end workflows across SAP, databases, and Bloomberg in Python, saving ~2 hours/day of operational work plus ~12 hours for each month-end close (~166 hours per quarter)
 * Lead a team of analysts covering FX settlement and confirmations, portfolio performance tracking, accounting entries, month-end reporting, intercompany transactions, and dividends
 
 **FX Risk Management — detailed scope**
@@ -55,20 +55,18 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 
 **Key accomplishments**
 
-* Supported the launch of a $3B commercial paper program backed by a revolving credit facility with 2x capacity
-* Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, and variance analysis
-* Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share count forecasting, share repurchases, and scenario analysis
+* Supported debt issue and refinance work, including the launch of a $3B commercial paper program
+* Built cash flow forecasts using direct and indirect methods, including stakeholder data collection, methodology development, and variance analysis
+* Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share repurchase and share count modeling, and scenario analysis
 * Prepared reporting materials on cash forecasts, capital structure, and financing strategy
 
 **Capital Markets — detailed scope**
 
-* Cash flow forecasting, direct and indirect methods
-* Share count modeling / forecasting
-* Share repurchase modeling / forecasting
+* Cash flow forecasting, direct and indirect
+* Share repurchase and share count modeling
 * Capital structure analysis
-* Commercial paper
-* Revolver credit facility
-* Debt raise and capital markets
+* Debt issue and commercial paper
+* Debt refinance and capital markets
 
 ## Interactive Brokers Group — Greenwich, CT | Oct 2015 – Dec 2021 (6 yrs 3 mos)
 
@@ -76,7 +74,7 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 
 **Key accomplishments**
 
-* Expanded global client funding through ACH, BACS, and SEPA integrations built on ISO 20022 messaging, broadening funding options and reducing transaction costs
+* Expanded global client funding through ACH, BACS, and SEPA integrations built on ISO 20022, broadening funding options and reducing transaction costs
 * Implemented SWIFT gpi to deliver end-to-end payment tracking, transparency, and transaction visibility
 * Enabled real-time payments through The Clearing House RTP network and partner bank APIs as an early adopter
 * Partnered with engineering, treasury, sales, and legal teams to deliver payment initiatives, prioritizing investments by ROI, IRR, and strategic impact
@@ -119,8 +117,8 @@ CFA charterholder and treasury leader with 12+ years across corporate treasury, 
 * Python
 * SQL
 * Bloomberg
-* Tableau
-* AI/LLMs (Claude/ChatGPT)
+* Databases
+* AI/LLMs (ChatGPT/Claude)
 
 ### Systems
 

@@ -53,7 +53,7 @@ public/
 
 ## Editing content
 
-- **Metrics / charts:** edit `src/data/kpis.ts`. Chart values are illustrative reconstructions of resume-reported figures — keep the disclaimers in `src/data/kpis.ts`, `impact.astro`, and case study callouts in sync. Automation time savings use ~166 hours per quarter (~2 hrs/day × ~65 business days + ~4 hrs/day × 3 days × 3 month-end closes).
+- **Metrics / charts:** edit `src/data/kpis.ts`. Chart values are illustrative reconstructions of resume-reported figures — keep the disclaimers in `src/data/kpis.ts`, `impact.astro`, and case study callouts in sync. Automation time savings use ~166 hours per quarter (~2 hrs/day of operational work + ~12 hrs for each month-end close, ~3 closes per quarter).
 - **Case studies:** add or edit `.mdx` files in `src/content/case-studies/`. Frontmatter must match the zod schema in `src/content.config.ts` (`title`, `subtitle`, `company`, `role`, `period`, `order`, `featured`, `summary`, `capabilities`, `systems`, `metrics`). Use `<Mermaid chart={...} caption="..." />` and `<WorkflowExplorer client:visible />` inside MDX.
 - **FX workflow stages:** edit `src/data/fxWorkflow.ts`.
 - **Career timeline:** edit `src/data/roles.ts` (company order is chronological; the experience page renders in reverse chronological order).

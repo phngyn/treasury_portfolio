@@ -27,7 +27,7 @@ export const systemGroups: SystemGroup[] = [
     label: "Integration & automation",
     description: "The connective layer that moves and transforms data between systems.",
     items: [
-      { name: "Python", role: "Exposure models, regression forecasting, automated reports, and workflow orchestration" },
+      { name: "Python", role: "Exposure models, automated forecasting, reports, and workflow orchestration" },
       { name: "SQL", role: "Data extraction, transformation, and exposure analytics" },
       { name: "SnapLogic", role: "Integration pipelines between enterprise systems" },
       { name: "Excel / VBA / PowerQuery", role: "Legacy modeling and analysis tools, progressively converted to SAP-native automation" },
@@ -37,8 +37,8 @@ export const systemGroups: SystemGroup[] = [
     label: "Analytics & reporting",
     description: "Turning positions and outcomes into decision-ready reporting.",
     items: [
-      { name: "Tableau", role: "FX position dashboards, reporting, and automated distribution" },
-      { name: "AI / LLMs (Claude, ChatGPT)", role: "Drafting, analysis support, and productivity workflows" },
+      { name: "Databases", role: "FX position reporting, analysis, and automated distribution" },
+      { name: "AI / LLMs (ChatGPT, Claude)", role: "Drafting, analysis support, and productivity workflows" },
     ],
   },
 ];
@@ -47,11 +47,11 @@ export const fxDataFlow = `flowchart TB
     S1["1 · SAP S/4HANA<br/>GL · balances · COA"]
     S2["1 · Bloomberg<br/>FX rates & market data"]
     S3["1 · Business inputs<br/>billing & revenue forecasts"]
-    B1["2 · Python · SQL<br/>exposure models & regression<br/>policy-aligned hedge logic"]
+    B1["2 · Python · SQL<br/>exposure models & forecasting<br/>policy-aligned hedge logic"]
     X1["3 · 360T<br/>spot · forwards · options · NDFs"]
     P1["4 · Finastra<br/>matching & netting"]
     P2["4 · SAP<br/>validation · entries · hedge accounting"]
-    R1["5 · Tableau & automated reports<br/>positions · P&L · OCI · OI&E"]
+    R1["5 · Databases & automated reports<br/>positions · P&L · OCI · OI&E"]
     R2["5 · Reporting & close packages"]
 
     S1 --> B1
@@ -77,7 +77,7 @@ export const fxDataFlow = `flowchart TB
 export const paymentsDataFlow = `flowchart TB
     C1["Funding channels<br/>ACH · BACS · SEPA"]
     C2["Funding channels<br/>Real-time payments"]
-    M1["ISO 20022 messaging"]
+    M1["ISO 20022"]
     M2["SWIFT gpi tracking"]
     M3["TCH RTP network<br/>& partner bank APIs"]
     O1["Broader funding options<br/>lower transaction costs"]

@@ -227,8 +227,8 @@ export default function KpiDashboard() {
 
       <ChartCard
         title="Automation time savings"
-        subtitle="Estimated quarterly hours returned by automated SAP, Tableau, Bloomberg, and Python workflows — about 166 hours per quarter in total."
-        note="Resume-reported figures: ~2 hours/day of operations work (~65 business days per quarter) and ~4 hours/day over 3 days each month-end close (~3 closes per quarter)."
+        subtitle="Estimated quarterly hours returned by automated SAP, databases, Bloomberg, and Python workflows — about 166 hours per quarter in total."
+        note="Resume-reported figures: ~2 hours/day of operational work plus ~12 hours for each month-end close (~3 closes per quarter)."
         table={automationSavings.map((row) => ({ label: row.area, value: `${row.hoursPerQuarter} hrs/quarter` }))}
       >
         <ResponsiveContainer width="100%" height="100%">

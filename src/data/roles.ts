@@ -49,7 +49,7 @@ export const roles: CompanyRole[] = [
         summary:
           "Delivered payment and funding initiatives across engineering, treasury, sales, and legal — expanding how clients could move money globally and improving payment transparency.",
         outcomes: [
-          "Expanded global client funding through ACH, BACS, and SEPA integrations built on ISO 20022 messaging, broadening funding options and reducing transaction costs.",
+          "Expanded global client funding through ACH, BACS, and SEPA integrations built on ISO 20022, broadening funding options and reducing transaction costs.",
           "Implemented SWIFT gpi to deliver end-to-end payment tracking, transparency, and transaction visibility.",
           "Enabled real-time payments through The Clearing House RTP network and partner bank APIs as an early adopter.",
           "Partnered with engineering, treasury, sales, and legal teams to deliver payment initiatives, prioritizing investments by ROI, IRR, and strategic impact.",
@@ -82,8 +82,8 @@ export const roles: CompanyRole[] = [
           "Designed and implemented a layered cash flow hedging strategy supporting cross-functional finance goals, including smoother and more predictable year-over-year FX P&L offset against FX volatility.",
           "Redesigned the balance sheet hedging framework for the SAP S/4HANA migration, covering exposure identification, automated analytics, reporting, and hedge execution.",
           "Execute FX trades across spot, forwards, options, and NDFs on 360T in line with corporate hedging policy.",
-          "Built forecasting models in SQL, Python, and regression to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy.",
-          "Automated end-to-end workflows across SAP, Tableau, and Bloomberg in Python, saving ~2 hours of daily operations work and ~4 hours/day over 3 days each month-end close (~166 hours per quarter).",
+          "Built forecasting models in SQL and Python to project cash flow and balance sheet exposures, holding hedge coverage within 5% of target and improving FX OI&E forecast-to-actual variance and attribution to strengthen the balance sheet hedging strategy.",
+          "Automated end-to-end workflows across SAP, databases, and Bloomberg in Python, saving ~2 hours/day of operational work plus ~12 hours for each month-end close (~166 hours per quarter).",
           "Lead a team of analysts covering FX settlement and confirmations, portfolio performance tracking, accounting entries, month-end reporting, intercompany transactions, and dividends.",
         ],
         scope: [
@@ -104,18 +104,17 @@ export const roles: CompanyRole[] = [
         summary:
           "Supported capital allocation and financing decisions through forecasting models and capital structure analysis — including the $3B commercial paper program launch.",
         outcomes: [
-          "Supported the launch of a $3B commercial paper program backed by a revolving credit facility with 2x capacity.",
-          "Owned the end-to-end quarterly cash forecast, including stakeholder data collection, methodology development, and variance analysis.",
-          "Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share count forecasting, share repurchases, and scenario analysis.",
+          "Supported debt issue and refinance work, including the launch of a $3B commercial paper program.",
+          "Built cash flow forecasts using direct and indirect methods, including stakeholder data collection, methodology development, and variance analysis.",
+          "Built and maintained financial models supporting capital allocation decisions: interest income and expense, capital structure optimization, share repurchase and share count modeling, and scenario analysis.",
           "Prepared reporting materials on cash forecasts, capital structure, and financing strategy.",
         ],
         scope: [
-          "Cash flow forecasting, direct and indirect methods",
-          "Share count modeling and forecasting",
-          "Share repurchase modeling and forecasting",
+          "Cash flow forecasting, direct and indirect",
+          "Share repurchase and share count modeling",
           "Capital structure analysis",
-          "Commercial paper and revolving credit facility",
-          "Debt raise and capital markets",
+          "Debt issue and commercial paper",
+          "Debt refinance and capital markets",
         ],
       },
     ],
@@ -133,31 +132,31 @@ export const capabilities: Capability[] = [
     title: "End-to-end ownership",
     description:
       "Runs the full FX lifecycle as one connected system — from exposure data in SAP through hedge execution, settlement, accounting, and reporting.",
-    evidence: ["FX lifecycle design", "Quarterly cash forecast ownership", "Quarterly reporting & close"],
+    evidence: ["FX lifecycle design", "Cash flow forecasting, direct and indirect", "Quarterly reporting & close"],
   },
   {
     title: "Workflow & systems design",
     description:
-      "Maps how data, decisions, and controls move across SAP, 360T, Finastra, Tableau, Bloomberg, and banking partners — then removes friction.",
+      "Maps how data, decisions, and controls move across SAP, 360T, Finastra, databases, Bloomberg, and banking partners — then removes friction.",
     evidence: ["S/4HANA balance sheet hedging redesign", "Finastra matching & netting logic", "In-house banking & intercompany"],
   },
   {
     title: "Automation & quantitative modeling",
     description:
       "Builds Python and SQL tools that forecast exposures, recommend policy-aligned hedges, and automate reporting and close activities.",
-    evidence: ["Regression-based exposure forecasts", "SAP ↔ Tableau ↔ Bloomberg automation", "Excel models converted to SAP-native app"],
+    evidence: ["SAP ↔ databases ↔ Bloomberg automation", "Excel models converted to SAP-native app"],
   },
   {
     title: "Capital markets & business judgment",
     description:
       "Connects treasury operations to financing strategy, liquidity, and capital allocation — from commercial paper to share repurchases.",
-    evidence: ["$3B commercial paper program", "Revolver with 2x capacity", "Capital structure & buyback modeling"],
+    evidence: ["$3B commercial paper program", "Debt issue and refinance", "Capital structure & buyback modeling"],
   },
   {
     title: "Program & project delivery",
     description:
       "Aligns engineering, treasury, sales, legal, and banking partners to ship payment and transformation initiatives, prioritized by ROI and strategic impact.",
-    evidence: ["ISO 20022 funding rails", "SWIFT gpi & RTP adoption", "SAP S/4HANA migration support"],
+    evidence: ["ISO 20022", "SWIFT gpi & RTP adoption", "SAP S/4HANA migration support"],
   },
   {
     title: "Leadership & communication",
