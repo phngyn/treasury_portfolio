@@ -5,31 +5,31 @@ import { href } from "../lib/url";
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-line bg-ink text-paper">
-  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+<footer class="border-t border-line bg-card">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
     <div>
-      <div class="flex items-center gap-3">
-        <span class="flex h-9 w-9 items-center justify-center rounded-md border border-paper/25 font-serif text-sm text-paper">{site.initials}</span>
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-md border border-line-strong text-[0.7rem] font-semibold text-ink">{site.initials}</span>
         <div>
-          <p class="font-serif text-lg leading-tight">{site.name}</p>
-          <p class="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-brass-soft">{site.title}</p>
+          <p class="text-[0.95rem] font-semibold leading-tight text-ink">{site.name}</p>
+          <p class="text-[0.78rem] text-muted">{site.title}</p>
         </div>
       </div>
-      <p class="mt-5 max-w-md text-sm leading-relaxed text-paper/70">
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-muted">
         A working portfolio of treasury workflows, systems, automation, and quantified outcomes — built to make complex financial operations easy to understand.
       </p>
-      <p class="mt-4 max-w-md text-xs leading-relaxed text-paper/45">
+      <p class="mt-3 max-w-md text-[0.78rem] leading-relaxed text-muted">
         Figures shown are drawn from resume-reported outcomes. Charts and workflow walkthroughs are illustrative reconstructions, not employer reporting.
       </p>
     </div>
 
     <div>
-      <p class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-brass-soft">Explore</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-paper/75">
+      <p class="label">Explore</p>
+      <ul class="mt-3 space-y-2 text-sm text-ink-muted">
         {
           navigation.map((item) => (
             <li>
-              <a class="transition-colors hover:text-paper" href={href(item.path)}>
+              <a class="transition-colors hover:text-accent" href={href(item.path)}>
                 {item.label}
               </a>
             </li>
@@ -39,20 +39,20 @@ const year = new Date().getFullYear();
     </div>
 
     <div>
-      <p class="font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-brass-soft">Connect</p>
-      <ul class="mt-4 space-y-2.5 text-sm text-paper/75">
-        <li><a class="transition-colors hover:text-paper" href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a class="transition-colors hover:text-paper" href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></li>
-        <li><a class="transition-colors hover:text-paper" href={site.github} rel="noopener noreferrer" target="_blank">GitHub ↗</a></li>
-        <li><a class="transition-colors hover:text-paper" href={href("/phn_resume.md")} download>Resume (Markdown) ↓</a></li>
+      <p class="label">Connect</p>
+      <ul class="mt-3 space-y-2 text-sm text-ink-muted">
+        <li><a class="transition-colors hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="transition-colors hover:text-accent" href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></li>
+        <li><a class="transition-colors hover:text-accent" href={site.github} rel="noopener noreferrer" target="_blank">GitHub ↗</a></li>
+        <li><a class="transition-colors hover:text-accent" href={href("/phn_resume.md")} download>Resume (Markdown) ↓</a></li>
       </ul>
     </div>
   </div>
 
-  <div class="border-t border-paper/10">
-    <div class="container-page flex flex-col items-start justify-between gap-2 py-5 text-xs text-paper/50 sm:flex-row sm:items-center">
+  <div class="border-t border-line">
+    <div class="container-page flex flex-col items-start justify-between gap-1.5 py-5 text-xs text-muted sm:flex-row sm:items-center">
       <p>© {year} {site.name}. All rights reserved.</p>
-      <p class="font-mono text-[0.66rem] uppercase tracking-[0.14em]">{site.location}</p>
+      <p>{site.location}</p>
     </div>
   </div>
 </footer>

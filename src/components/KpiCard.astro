@@ -13,13 +13,13 @@ const { value, label, detail, source, tone = "default" } = Astro.props;
 <div
   class:list={[
     "flex h-full flex-col rounded-xl border p-5",
-    tone === "dark" ? "border-paper/12 bg-paper/[0.05]" : "border-line bg-card shadow-card",
+    tone === "dark" ? "border-paper/15 bg-paper/[0.06]" : "border-line bg-card",
   ]}
 >
   <p
     class:list={[
-      "font-serif text-[2.15rem] leading-none tracking-tight sm:text-[2.4rem]",
-      tone === "dark" ? "text-brass-soft" : "text-ink",
+      "text-[1.85rem] font-semibold leading-none tracking-tight tabular-nums sm:text-[2.05rem]",
+      tone === "dark" ? "text-paper" : "text-ink",
     ]}
   >
     {value}
@@ -36,8 +36,8 @@ const { value, label, detail, source, tone = "default" } = Astro.props;
     source && (
       <p
         class:list={[
-          "mt-auto pt-4 font-mono text-[0.63rem] uppercase tracking-[0.12em]",
-          tone === "dark" ? "text-paper/40" : "text-muted/80",
+          "mt-auto pt-4 text-[0.75rem] leading-snug",
+          tone === "dark" ? "text-paper/50" : "text-muted",
         ]}
       >
         {source}

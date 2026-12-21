@@ -5,14 +5,14 @@ import { href } from "../lib/url";
 
 <BaseLayout title="Page not found" description="The page you were looking for could not be found.">
   <section class="container-page flex flex-col items-center py-24 text-center md:py-36">
-    <p class="eyebrow">404</p>
-    <h1 class="display mt-3 max-w-xl text-4xl text-ink sm:text-5xl">This page has been hedged away.</h1>
-    <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-ink-muted">
+    <p class="text-sm font-semibold text-accent">404</p>
+    <h1 class="display mt-3 max-w-xl text-balance text-[2.2rem] text-ink sm:text-[2.8rem]">This page has been hedged away.</h1>
+    <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-muted">
       The page you were looking for doesn't exist or has moved. Let's get you back to familiar territory.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a class="btn btn-primary" href={href("/")}>Back to home</a>
-      <a class="btn btn-ghost" href={href("/case-studies")}>Browse case studies</a>
+      <a class="btn btn-secondary" href={href("/case-studies")}>Browse case studies</a>
     </div>
   </section>
 </BaseLayout>

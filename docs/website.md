@@ -9,7 +9,7 @@ Implementation notes for the portfolio site scaffolded from `docs/career-map.md`
 - **MDX** case studies via Astro Content Collections (`src/content.config.ts`)
 - **React islands** for interactive components (`WorkflowExplorer.tsx`, `KpiDashboard.tsx`)
 - **Recharts** for KPI charts, **Mermaid** for workflow/architecture diagrams
-- **Fontsource** variable fonts: Newsreader (display), Inter (body), JetBrains Mono (data labels)
+- **Fontsource** variable font: Inter Variable (UI, headings, and data labels, with tabular numerals for figures)
 
 ## Commands
 

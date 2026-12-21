@@ -7,7 +7,7 @@ interface Props {
 const { chart, caption } = Astro.props;
 ---
 
-<figure class="not-prose my-8 overflow-hidden rounded-2xl border border-line bg-card p-4 shadow-card sm:p-6">
+<figure class="not-prose my-8 overflow-hidden rounded-xl border border-line bg-card p-4 sm:p-6">
   <div class="overflow-x-auto">
     <pre class="mermaid">{chart}</pre>
   </div>
@@ -29,15 +29,15 @@ const { chart, caption } = Astro.props;
       fontFamily: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
       flowchart: { curve: "basis", padding: 10, nodeSpacing: 24, rankSpacing: 30, useMaxWidth: true },
       themeVariables: {
-        primaryColor: "#fffdf8",
-        primaryTextColor: "#0b1d2e",
-        primaryBorderColor: "#c9bea9",
-        lineColor: "#9d722e",
-        secondaryColor: "#dcefea",
-        tertiaryColor: "#f7f4ed",
-        clusterBkg: "#f7f4ed",
-        clusterBorder: "#c9bea9",
-        edgeLabelBackground: "#f7f4ed",
+        primaryColor: "#ffffff",
+        primaryTextColor: "#0f1c2e",
+        primaryBorderColor: "#c4ced8",
+        lineColor: "#5f6e7d",
+        secondaryColor: "#e4f1ec",
+        tertiaryColor: "#f1f4f8",
+        clusterBkg: "#f1f4f8",
+        clusterBorder: "#dfe5eb",
+        edgeLabelBackground: "#ffffff",
         fontSize: "13px",
       },
     });

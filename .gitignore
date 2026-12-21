@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# agent skills (installed locally)
+/.agents/skills/
+/.github/skills/
+/.github/agents/
+/.github/hooks/impeccable.json
+
+# skill runtime working files
+.impeccable/

@@ -1,6 +1,5 @@
 ---
 interface Props {
-  eyebrow?: string;
   title: string;
   intro?: string;
   align?: "left" | "center";
@@ -8,18 +7,17 @@ interface Props {
   as?: "h1" | "h2";
 }
 
-const { eyebrow, title, intro, align = "left", light = false, as = "h2" } = Astro.props;
+const { title, intro, align = "left", light = false, as = "h2" } = Astro.props;
 const Heading = as;
 ---
 
-<div class:list={["max-w-3xl", align === "center" && "mx-auto text-center"]}>
-  {eyebrow && <p class:list={["eyebrow", light && "eyebrow-light"]}>{eyebrow}</p>}
-  <Heading class:list={["display mt-3 text-balance text-3xl sm:text-4xl md:text-[2.75rem]", light ? "text-paper" : "text-ink"]}>
+<div class:list={["max-w-2xl", align === "center" && "mx-auto text-center"]}>
+  <Heading class:list={["display text-balance text-[1.65rem] sm:text-[1.95rem] md:text-[2.15rem]", light ? "text-paper" : "text-ink"]}>
     {title}
   </Heading>
   {
     intro && (
-      <p class:list={["mt-4 text-pretty text-base leading-relaxed sm:text-[1.05rem]", light ? "text-paper/70" : "text-ink-muted"]}>
+      <p class:list={["mt-3 text-pretty text-[1rem] leading-relaxed sm:text-[1.03rem]", light ? "text-paper/70" : "text-muted"]}>
         {intro}
       </p>
     )

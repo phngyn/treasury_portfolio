@@ -12,6 +12,16 @@ import {
 } from "recharts";
 import { attributionFlow, automationSavings, fxVolatilityIllustration } from "../data/kpis";
 
+const CHART = {
+  primary: "#0b6b4f",
+  secondary: "#8ab3a3",
+  comparison: "#94a3b8",
+  grid: "#e3e8ee",
+  axis: "#c4ced8",
+  tick: "#5f6e7d",
+  ink: "#0f1c2e",
+};
+
 interface BarShapeProps {
   x?: number;
   y?: number;
@@ -21,8 +31,8 @@ interface BarShapeProps {
 }
 
 function RoundedBar({ x = 0, y = 0, width = 0, height = 0, payload }: BarShapeProps) {
-  const fill = payload?.fill ?? "#0e6b63";
-  const rx = Math.min(6, Math.abs(width) / 2, Math.abs(height) / 2);
+  const fill = payload?.fill ?? CHART.primary;
+  const rx = Math.min(4, Math.abs(width) / 2, Math.abs(height) / 2);
   return <rect x={x} y={y} width={width} height={height} rx={rx} fill={fill} />;
 }
 
@@ -49,12 +59,12 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
   const label = data?.period ?? data?.area ?? "";
 
   return (
-    <div className="rounded-lg border border-line bg-card px-3 py-2 text-xs shadow-card">
+    <div className="rounded-lg border border-line bg-card px-3 py-2 text-xs">
       <p className="font-semibold text-ink">{label}</p>
       {payload.map((item) => {
         const value = data?.hoursPerQuarter !== undefined ? `${item.value} hrs` : String(item.value);
         return (
-          <p key={item.name} className="mt-0.5 font-mono text-[0.72rem] text-ink-muted">
+          <p key={item.name} className="mt-0.5 text-[0.72rem] text-ink-muted tabular-nums">
             <span style={{ color: item.color }}>{item.name}: </span>
             {value}
           </p>
@@ -65,7 +75,7 @@ function ChartTooltip({ active, payload }: ChartTooltipProps) {
   );
 }
 
-const axisTick = { fill: "#586573", fontSize: 11, fontFamily: "JetBrains Mono Variable, monospace" };
+const axisTick = { fill: CHART.tick, fontSize: 11, fontFamily: "Inter Variable, sans-serif" };
 
 function PanelCard({
   title,
@@ -79,13 +89,13 @@ function PanelCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-line bg-card p-5 shadow-card sm:p-6">
+    <div className="flex flex-col rounded-xl border border-line bg-card p-5 sm:p-6">
       <div>
-        <h3 className="font-serif text-xl font-medium leading-tight text-ink">{title}</h3>
+        <h3 className="text-[1.05rem] font-semibold leading-snug text-ink">{title}</h3>
         <p className="mt-1.5 text-[0.84rem] leading-relaxed text-muted">{subtitle}</p>
       </div>
       <div className="mt-5 flex-1">{children}</div>
-      <p className="mt-4 border-t border-line pt-3 text-[0.72rem] leading-relaxed text-muted">{note}</p>
+      <p className="mt-4 border-t border-line pt-3 text-[0.75rem] leading-relaxed text-muted">{note}</p>
     </div>
   );
 }
@@ -113,7 +123,7 @@ function ChartCard({
       {legend && (
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5" aria-hidden="true">
           {legend.map((item) => (
-            <li key={item.label} className="flex items-center gap-1.5 text-[0.72rem] text-muted">
+            <li key={item.label} className="flex items-center gap-1.5 text-[0.75rem] text-muted">
               <span className="h-2 w-2 rounded-full" style={{ background: item.color }} />
               {item.label}
             </li>
@@ -149,8 +159,8 @@ export default function KpiDashboard() {
         subtitle="An illustrative view of how a layered hedging program is designed to reduce FX-driven variability and support more predictable year-over-year results."
         note="Illustrative only — not employer data. Indexed to show the intended shape of volatility reduction, not actual results."
         legend={[
-          { label: "Unhedged FX volatility", color: "#c9bea9" },
-          { label: "Hedged result", color: "#0e6b63" },
+          { label: "Unhedged FX volatility", color: CHART.comparison },
+          { label: "Hedged result", color: CHART.primary },
         ]}
         table={fxVolatilityIllustration.map((row) => ({
           label: row.period,
@@ -159,8 +169,8 @@ export default function KpiDashboard() {
       >
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={fxVolatilityIllustration} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
-            <CartesianGrid stroke="#e4ded1" strokeDasharray="3 4" vertical={false} />
-            <XAxis dataKey="period" tickLine={false} axisLine={{ stroke: "#c9bea9" }} tick={axisTick} />
+            <CartesianGrid stroke={CHART.grid} strokeDasharray="3 4" vertical={false} />
+            <XAxis dataKey="period" tickLine={false} axisLine={{ stroke: CHART.axis }} tick={axisTick} />
             <YAxis
               domain={[0, 16]}
               ticks={[0, 4, 8, 12, 16]}
@@ -172,26 +182,26 @@ export default function KpiDashboard() {
                 angle: -90,
                 position: "insideLeft",
                 offset: 24,
-                style: { fill: "#586573", fontSize: 10, fontFamily: "JetBrains Mono Variable, monospace" },
+                style: { fill: CHART.tick, fontSize: 10, fontFamily: "Inter Variable, sans-serif" },
               }}
             />
-            <Tooltip cursor={{ stroke: "#c9bea9", strokeDasharray: "3 3" }} content={<ChartTooltip />} />
+            <Tooltip cursor={{ stroke: CHART.axis, strokeDasharray: "3 3" }} content={<ChartTooltip />} />
             <Line
               type="monotone"
               dataKey="unhedged"
               name="Unhedged FX volatility"
-              stroke="#c9bea9"
+              stroke={CHART.comparison}
               strokeWidth={2}
               strokeDasharray="5 4"
-              dot={{ r: 3, fill: "#c9bea9", strokeWidth: 0 }}
+              dot={{ r: 3, fill: CHART.comparison, strokeWidth: 0 }}
             />
             <Line
               type="monotone"
               dataKey="hedged"
               name="Hedged result"
-              stroke="#0e6b63"
+              stroke={CHART.primary}
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: "#0e6b63", strokeWidth: 0 }}
+              dot={{ r: 3.5, fill: CHART.primary, strokeWidth: 0 }}
             />
           </LineChart>
         </ResponsiveContainer>
@@ -204,13 +214,11 @@ export default function KpiDashboard() {
       >
         <ol className="space-y-3">
           {attributionFlow.map((item) => (
-            <li key={item.step} className="flex gap-3 rounded-xl border border-line bg-paper/60 px-3.5 py-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brass-soft/80 font-mono text-[0.62rem] font-semibold text-ink">
-                {item.step}
-              </span>
+            <li key={item.step} className="flex gap-3 border-b border-line pb-3 last:border-b-0 last:pb-0">
+              <span className="shrink-0 pt-0.5 text-[0.78rem] font-semibold text-accent tabular-nums">{item.step}</span>
               <div>
-                <p className="text-[0.84rem] font-semibold leading-snug text-ink">{item.title}</p>
-                <p className="mt-0.5 text-[0.76rem] leading-snug text-muted">{item.detail}</p>
+                <p className="text-[0.86rem] font-semibold leading-snug text-ink">{item.title}</p>
+                <p className="mt-0.5 text-[0.78rem] leading-snug text-muted">{item.detail}</p>
               </div>
             </li>
           ))}
@@ -225,12 +233,12 @@ export default function KpiDashboard() {
       >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={automationSavings} margin={{ top: 24, right: 8, left: -10, bottom: 0 }}>
-            <CartesianGrid stroke="#e4ded1" strokeDasharray="3 4" vertical={false} />
+            <CartesianGrid stroke={CHART.grid} strokeDasharray="3 4" vertical={false} />
             <XAxis
               dataKey="area"
               interval={0}
               tickLine={false}
-              axisLine={{ stroke: "#c9bea9" }}
+              axisLine={{ stroke: CHART.axis }}
               tick={{ ...axisTick, fontSize: 10 }}
             />
             <YAxis
@@ -241,13 +249,13 @@ export default function KpiDashboard() {
               tick={axisTick}
               tickFormatter={(value: number) => `${value}h`}
             />
-            <Tooltip cursor={{ fill: "rgba(11, 29, 46, 0.04)" }} content={<ChartTooltip />} />
+            <Tooltip cursor={{ fill: "rgba(15, 28, 46, 0.04)" }} content={<ChartTooltip />} />
             <Bar dataKey="hoursPerQuarter" name="Hours saved" maxBarSize={76} shape={<RoundedBar />}>
               <LabelList
                 dataKey="hoursPerQuarter"
                 position="top"
                 formatter={(value) => `${Number(value)} hrs`}
-                style={{ fill: "#0b1d2e", fontSize: 12, fontWeight: 600, fontFamily: "Inter Variable, sans-serif" }}
+                style={{ fill: CHART.ink, fontSize: 12, fontWeight: 600, fontFamily: "Inter Variable, sans-serif" }}
               />
             </Bar>
           </BarChart>

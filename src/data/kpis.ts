@@ -90,8 +90,8 @@ export const attributionFlow = [
 ];
 
 export const automationSavings = [
-  { area: "Daily operations", hoursPerQuarter: 130, note: "~2 hrs/day × ~65 business days", fill: "#0e6b63" },
-  { area: "Month-end close", hoursPerQuarter: 36, note: "~4 hrs/day × 3 days × 3 closes", fill: "#9d722e" },
+  { area: "Daily operations", hoursPerQuarter: 130, note: "~2 hrs/day × ~65 business days", fill: "#0b6b4f" },
+  { area: "Month-end close", hoursPerQuarter: 36, note: "~4 hrs/day × 3 days × 3 closes", fill: "#8ab3a3" },
 ];
 
 export const chartNotes = [

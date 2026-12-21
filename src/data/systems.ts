@@ -64,10 +64,10 @@ export const fxDataFlow = `flowchart TB
     P2 --> R1
     P2 --> R2
 
-    classDef src fill:#fffdf8,stroke:#c9bea9,color:#0b1d2e
-    classDef core fill:#eef2f5,stroke:#c9bea9,color:#0b1d2e
-    classDef exec fill:#dcefea,stroke:#8fbfb8,color:#0b1d2e
-    classDef report fill:#fffdf8,stroke:#d8b77c,color:#0b1d2e
+    classDef src fill:#ffffff,stroke:#c4ced8,color:#0f1c2e
+    classDef core fill:#f1f4f8,stroke:#c4ced8,color:#0f1c2e
+    classDef exec fill:#e4f1ec,stroke:#9fc7b7,color:#0f1c2e
+    classDef report fill:#ffffff,stroke:#9fc7b7,color:#0f1c2e
     class S1,S2,S3 src
     class B1 core
     class X1 exec
@@ -91,9 +91,9 @@ export const paymentsDataFlow = `flowchart TB
     M2 --> O2
     M3 --> O2
 
-    classDef chan fill:#fffdf8,stroke:#c9bea9,color:#0b1d2e
-    classDef rail fill:#eef2f5,stroke:#c9bea9,color:#0b1d2e
-    classDef out fill:#dcefea,stroke:#8fbfb8,color:#0b1d2e
+    classDef chan fill:#ffffff,stroke:#c4ced8,color:#0f1c2e
+    classDef rail fill:#f1f4f8,stroke:#c4ced8,color:#0f1c2e
+    classDef out fill:#e4f1ec,stroke:#9fc7b7,color:#0f1c2e
     class C1,C2 chan
     class M1,M2,M3 rail
     class O1,O2 out`;

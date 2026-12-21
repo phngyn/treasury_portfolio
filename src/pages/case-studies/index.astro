@@ -12,21 +12,20 @@ const studies = (await getCollection("caseStudies")).sort((a, b) => a.data.order
   title="Case Studies"
   description="Treasury, FX risk, automation, capital markets, and payments case studies — workflows, systems, and quantified outcomes."
 >
-  <section class="border-b border-line bg-paper-deep/40">
-    <div class="container-page py-16 md:py-20">
+  <section class="border-b border-line bg-tint">
+    <div class="container-page py-14 md:py-20">
       <SectionHeading
         as="h1"
-        eyebrow="Case studies"
         title="Workflows, systems, and decisions behind the outcomes."
         intro="Each case study walks through the context, the operating model, the systems involved, and the measured result. Diagrams are illustrative reconstructions; figures come from my resume."
       />
     </div>
   </section>
 
-  <section class="container-page py-14 md:py-20">
+  <section class="container-page py-12 md:py-16">
     <div class="grid gap-5 md:grid-cols-2">
       {
-        studies.map((study, index) => (
+        studies.map((study) => (
           <CaseStudyCard
             slug={study.id}
             title={study.data.title}
@@ -36,17 +35,13 @@ const studies = (await getCollection("caseStudies")).sort((a, b) => a.data.order
             summary={study.data.summary}
             capabilities={study.data.capabilities}
             metrics={study.data.metrics}
-            index={index}
           />
         ))
       }
     </div>
 
-    <div class="mt-14 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-7 shadow-card sm:flex-row sm:items-center">
-      <div>
-        <p class="eyebrow">Quantified outcomes</p>
-        <h2 class="mt-2 font-serif text-2xl font-medium text-ink">See the metrics and illustrative dashboards in one place.</h2>
-      </div>
+    <div class="mt-12 flex flex-col items-start justify-between gap-5 rounded-xl border border-line bg-tint p-6 sm:flex-row sm:items-center sm:p-7">
+      <h2 class="text-[1.3rem] font-semibold tracking-[-0.015em] text-ink">See the metrics and illustrative dashboards in one place.</h2>
       <a class="btn btn-primary shrink-0" href={href("/impact")}>Open impact dashboard <span aria-hidden="true">→</span></a>
     </div>
   </section>

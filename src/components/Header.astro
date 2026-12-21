@@ -7,19 +7,19 @@ const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 const relativePath = base && pathname.startsWith(base) ? pathname.slice(base.length) || "/" : pathname;
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-  <div class="container-page flex h-16 items-center justify-between gap-4 md:h-[4.25rem]">
-    <a href={href("/")} class="group flex items-center gap-3" aria-label={`${site.name} — home`}>
-      <span class="flex h-9 w-9 items-center justify-center rounded-md bg-ink font-serif text-sm font-medium tracking-wide text-paper transition-colors group-hover:bg-ink-soft">
+<header class="sticky top-0 z-50 border-b border-line bg-card">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a href={href("/")} class="group flex items-center gap-2.5" aria-label={`${site.name} — home`}>
+      <span class="flex h-8 w-8 items-center justify-center rounded-md bg-ink text-[0.7rem] font-semibold tracking-wide text-white">
         {site.initials}
       </span>
-      <span class="hidden flex-col whitespace-nowrap leading-tight xl:flex">
-        <span class="font-serif text-[1.02rem] font-medium text-ink">{site.name}</span>
-        <span class="font-mono text-[0.63rem] font-medium uppercase tracking-[0.14em] text-muted">Treasury &amp; FX Risk</span>
+      <span class="hidden flex-col whitespace-nowrap leading-tight sm:flex">
+        <span class="text-[0.92rem] font-semibold text-ink">{site.name}</span>
+        <span class="text-[0.74rem] text-muted">Treasury &amp; FX Risk</span>
       </span>
     </a>
 
-    <nav aria-label="Primary" class="-mx-2 flex max-w-full items-center gap-1 overflow-x-auto px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <nav aria-label="Primary" class="-mx-2 flex max-w-full items-center gap-0.5 overflow-x-auto px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {
         navigation.map((item) => {
           const active = isActive(relativePath, item.path) || (item.path === "/case-studies" && relativePath.startsWith("/case-studies"));
@@ -28,8 +28,8 @@ const relativePath = base && pathname.startsWith(base) ? pathname.slice(base.len
               href={href(item.path)}
               aria-current={active ? "page" : undefined}
               class:list={[
-                "whitespace-nowrap rounded-full px-3 py-1.5 text-[0.83rem] font-medium transition-colors",
-                active ? "bg-ink text-paper" : "text-ink-muted hover:bg-paper-deep hover:text-ink",
+                "whitespace-nowrap rounded-md px-3 py-1.5 text-[0.85rem] font-medium transition-colors",
+                active ? "bg-ink text-white" : "text-ink-muted hover:bg-tint hover:text-ink",
               ]}
             >
               {item.label}
